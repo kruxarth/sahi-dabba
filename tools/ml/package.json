@@ -1,0 +1,9 @@
+{
+  "name": "sahi-dabba-ml",
+  "private": true,
+  "type": "module",
+  "description": "Offline tools: CLIP text and image embeddings, evaluation",
+  "dependencies": {
+    "@huggingface/transformers": "4.3.2"
+  }
+}

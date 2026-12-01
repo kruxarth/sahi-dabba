@@ -1,0 +1,16 @@
+{
+  "name": "Sahi Dabba: which bin does it go in?",
+  "short_name": "Sahi Dabba",
+  "description": "Point your camera at a household item and get the right bin under India's four-stream waste rules. On-device AI, offline, in Hindi, Marathi and English.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f1ea",
+  "theme_color": "#14213d",
+  "lang": "hi",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

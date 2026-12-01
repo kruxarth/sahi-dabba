@@ -1,0 +1,9 @@
+raw
+tools
+docs
+*.md
+LICENSE
+.env*
+.vercel
+.gitignore
+.vercelignore

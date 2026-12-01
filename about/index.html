@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Sahi Dabba: four-bin waste sorting for India</title>
+  <meta name="description" content="Sahi Dabba tells you which of India's four bins an item goes in under the 2026 waste rules. Point your phone camera; the AI runs on the phone, works offline and never uploads a photo. Hindi, Marathi and English.">
+  <meta name="theme-color" content="#14213d">
+  <meta property="og:title" content="Sahi Dabba: which bin does it go in?">
+  <meta property="og:description" content="Four-bin waste sorting for India's 2026 rules. Point your camera, get the right bin. On-device AI, offline, in Hindi, Marathi and English.">
+  <meta property="og:image" content="https://sahi-dabba.vercel.app/assets/og.jpg">
+  <meta property="og:url" content="https://sahi-dabba.vercel.app/about/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles/fonts.css">
+  <style>
+    :root {
+      --bg: #f5f1ea; --card: #fffdf9; --ink: #1b2233; --ink-2: #4a5268; --ink-3: #7a8196; --navy: #14213d; --saffron: #f08c00;
+      --wet: #2b8a3e; --dry: #1864ab; --san: #c92a2a; --spec: #343a40; --line: rgb(20 33 61 / .1);
+      --display: 'Baloo 2', system-ui, sans-serif; --text: 'Mukta', system-ui, sans-serif;
+      --wrap: 1120px; --gutter: 20px; --ease: cubic-bezier(.2, .8, .3, 1);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 400 19px/1.6 var(--text); -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+    .wrap { width: min(var(--wrap), 100% - 2 * var(--gutter)); margin-inline: auto; }
+    h1, h2, h3 { font-family: var(--display); color: var(--navy); letter-spacing: -.015em; margin: 0; line-height: 1.1; }
+    h2 { font-size: clamp(32px, 4.4vw, 46px); margin-bottom: 14px; }
+    h3 { font-size: 23px; margin-bottom: 6px; }
+    p { margin: 0 0 14px; }
+    .lede { font-size: 21px; color: var(--ink-2); max-width: 62ch; }
+    .skip { position: absolute; left: -999px; }
+    .skip:focus { left: 16px; top: 16px; z-index: 9; background: #fff; padding: 8px 12px; border-radius: 10px; }
+    :focus-visible { outline: 3px solid var(--saffron); outline-offset: 3px; border-radius: 8px; }
+
+    .nav { position: sticky; top: 0; z-index: 10; background: rgb(245 241 234 / .92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 66px; gap: 12px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 800 24px/1 var(--display); color: var(--navy); }
+    .brand svg { width: 34px; height: 34px; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 22px; border-radius: 14px; text-decoration: none;
+      font: 700 18px/1 var(--display); color: var(--navy); background: var(--card); border: 1.5px solid var(--line); transition: transform .15s var(--ease), background .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: scale(.97); }
+    .btn.solid { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .nav .btn { min-height: 42px; padding: 0 16px; font-size: 16px; }
+
+    .hero { padding: 56px 0 64px; }
+    .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 48px; align-items: center; }
+    .hero h1 { font-size: clamp(40px, 5.6vw, 64px); margin-bottom: 18px; }
+    .hero .row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+    .phone { justify-self: center; width: min(340px, 100%); border-radius: 40px; background: #0d1424; padding: 10px; box-shadow: 0 34px 60px -30px rgb(13 22 42 / .6); }
+    .phone img { border-radius: 31px; }
+    .facts { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 22px; color: var(--ink-2); font-size: 17px; }
+    .facts span::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--saffron); margin-right: 8px; vertical-align: middle; }
+
+    section { padding: 64px 0; }
+    section.alt { background: var(--card); border-block: 1px solid var(--line); }
+    .bins { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 30px; }
+    .bin { border-radius: 20px; padding: 20px; background: var(--bg); border-top: 6px solid var(--c); }
+    .bin h3 { color: var(--c); }
+    .bin .col { font-weight: 700; color: var(--ink-2); margin-bottom: 8px; }
+    .bin p { font-size: 17px; }
+    .bin q { display: block; font-size: 15px; color: var(--ink-3); quotes: '“' '”'; }
+
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 28px; }
+    .step { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px; }
+    .step b.n { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: #fff; font: 700 17px/1 var(--display); margin-bottom: 12px; }
+    .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+    .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .shots img { border-radius: 22px; border: 1px solid var(--line); box-shadow: 0 20px 40px -30px rgb(13 22 42 / .5); }
+
+    .nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 28px 0 20px; }
+    .num { background: var(--bg); border-radius: 18px; padding: 18px 18px 16px; }
+    .num b { display: block; font: 800 44px/1 var(--display); color: var(--navy); }
+    .num > span { display: block; margin-top: 8px; font-size: 16px; color: var(--ink-2); line-height: 1.4; }
+    .note { font-size: 17px; color: var(--ink-2); border-left: 4px solid var(--saffron); padding: 2px 0 2px 16px; max-width: 80ch; }
+    ul.plain { padding-left: 22px; margin: 0; }
+    ul.plain li { margin-bottom: 8px; }
+    .credits { font-size: 16px; color: var(--ink-2); }
+    .credits li { margin-bottom: 6px; }
+    footer { padding: 36px 0 48px; color: var(--ink-3); font-size: 16px; }
+
+    @media (max-width: 900px) {
+      .hero .wrap, .split { grid-template-columns: 1fr; }
+      .bins, .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .steps { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      body { font-size: 18px; }
+      .bins, .nums, .shots { grid-template-columns: 1fr; }
+      .shots img:nth-child(n + 2) { display: none; }
+      .nav .btn span { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="../"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="15.5" height="15.5" rx="4.5" fill="#2b8a3e"/><rect x="21.5" y="3" width="15.5" height="15.5" rx="4.5" fill="#1864ab"/><rect x="3" y="21.5" width="15.5" height="15.5" rx="4.5" fill="#c92a2a"/><rect x="21.5" y="21.5" width="15.5" height="15.5" rx="4.5" fill="#343a40"/><path d="m24.6 29.2 3.3 3.3 6-6.3" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Sahi Dabba</a>
+      <a class="btn solid" href="../">Open the app<span>&nbsp;→</span></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero">
+      <div class="wrap">
+        <div>
+          <h1>India now sorts its rubbish four ways. Sahi Dabba tells you which bin.</h1>
+          <p class="lede">From 1 April 2026 every household has to separate wet, dry, sanitary and special care waste. Most people were taught two bins. Point your phone at a milk pouch, a tube light or a used diaper and Sahi Dabba names the bin, says how to prepare it, and reads it out in Hindi, Marathi or English.</p>
+          <div class="row"><a class="btn solid" href="../">Try it now</a><a class="btn" href="#how">How it works</a></div>
+          <div class="facts"><span>AI runs on the phone</span><span>Works offline</span><span>No photo leaves the phone</span><span>No account</span></div>
+        </div>
+        <div class="phone"><img src="img/scan-banana.jpg" alt="Sahi Dabba showing a banana peel scanned with the camera: Wet waste, Green bin, Banana peel, 100% sure, with Listen and Sorted it buttons." width="780" height="1688"></div>
+      </div>
+    </div>
+
+    <section class="alt" aria-labelledby="rule">
+      <div class="wrap">
+        <h2 id="rule">The rule: four streams, not two</h2>
+        <p class="lede">The Solid Waste Management Rules, 2026 (notified as S.O. 388(E) on 27 January 2026) replace the 2016 rules and ask every waste generator to keep four streams apart. Getting it wrong matters: a battery in the dry bin can start a fire in a sorting shed, and a diaper in the dry bin spoils everything a waste picker could have recycled.</p>
+        <div class="bins">
+          <div class="bin" style="--c: var(--wet)"><h3>Wet waste</h3><p class="col">Green bin</p><p>Food, peels, tea leaves, flowers, bones. Becomes compost or biogas.</p><q>organic waste including kitchen waste, food waste, vegetable waste…</q></div>
+          <div class="bin" style="--c: var(--dry)"><h3>Dry waste</h3><p class="col">Blue bin</p><p>Plastic, paper, metal, glass, cloth. Clean and dry, much of it is recycled.</p><q>waste other than wet waste, sanitary waste and special care waste…</q></div>
+          <div class="bin" style="--c: var(--san)"><h3>Sanitary waste</h3><p class="col">Red bin</p><p>Diapers, pads, tampons, condoms. Wrapped, and kept apart from everything else.</p><q>used diapers, sanitary towels or napkins, tampons, condoms…</q></div>
+          <div class="bin" style="--c: var(--spec)"><h3>Special care waste</h3><p class="col">Black bin</p><p>Batteries, CFLs, medicines, paint, pesticide, syringes, thermometers.</p><q>discarded paint drums, pesticide cans, CFLs, tube lights, expired medicines…</q></div>
+        </div>
+        <p class="note" style="margin-top:22px">Quotes are from the definitions in the 2026 rules. Bin colours follow the common green, blue, red and black scheme; some cities use their own, so check with your municipality.</p>
+      </div>
+    </section>
+
+    <section id="how" aria-labelledby="howh">
+      <div class="wrap">
+        <h2 id="howh">How it works</h2>
+        <p class="lede">Sahi Dabba knows 53 everyday items, from chai patti to power banks, and the bin each one belongs in.</p>
+        <div class="steps">
+          <div class="step"><b class="n">1</b><h3>Point the camera</h3><p>Or pick a photo, or type the name in Hindi, Marathi, English or Hinglish: "doodh ki thaili", "tubelight", "chai patti".</p></div>
+          <div class="step"><b class="n">2</b><h3>The phone recognises it</h3><p>OpenAI's CLIP image model runs inside the browser with WebAssembly. It compares the photo with a reference for each item, built from descriptions and reviewed photos.</p></div>
+          <div class="step"><b class="n">3</b><h3>You get the bin and what to do</h3><p>"Cut it open, rinse and dry it." "Never with the rest: hand it to an authorised collector." Tap Listen to hear it in your language.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" aria-labelledby="honest">
+      <div class="wrap split">
+        <div>
+          <h2 id="honest">It says when it isn't sure</h2>
+          <p>A confident wrong answer is worse than none, so the app has four kinds of answer:</p>
+          <ul class="plain">
+            <li><b>Sure:</b> the item and its bin.</li>
+            <li><b>Probably:</b> the bin, with the likely items to pick from (a milk carton and a milk pouch look alike; both go in the blue bin).</li>
+            <li><b>Not sure:</b> a short list to choose from, or search.</li>
+            <li><b>Not waste:</b> point it at a person, a room or the dog and it says so instead of guessing.</li>
+          </ul>
+          <p>Every answer has "Not this?" one tap away.</p>
+        </div>
+        <div class="shots">
+          <img src="img/probably-carton.jpg" alt="A milk carton scanned: Probably dry waste, blue bin, with a choice of juice or milk carton, milk pouch, paper cup or thermocol." width="780" height="1688" loading="lazy">
+          <img src="img/hindi-battery.jpg" alt="The answer card in Hindi for a battery: special care waste, black bin, 99% sure." width="780" height="1688" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="tested">
+      <div class="wrap">
+        <h2 id="tested">How well it works, measured</h2>
+        <p class="lede">I reviewed photos of every item from Wikimedia Commons by eye, dropping diagrams, near-duplicates and off-topic shots, then tested leave-one-out: no photo ever helps build the reference it is tested against.</p>
+        <div class="nums">
+          <div class="num"><b data-m="eval.stream" data-f="pct">89%</b><span>right bin, on <span data-m="eval.n">509</span> photos of 53 items</span></div>
+          <div class="num"><b data-m="eval.app.answeredBinAcc" data-f="pct">95%</b><span>right bin when it answers on its own (<span data-m="eval.app.answered" data-f="pct">84%</span> of photos)</span></div>
+          <div class="num"><b data-m="eval.top1" data-f="pct">74%</b><span>exact item first time; <span data-m="eval.top3" data-f="pct">93%</span> in its top three</span></div>
+          <div class="num"><b data-m="eval.notWaste.none" data-f="pct">100%</b><span>of <span data-m="notWastePhotos">51</span> not-waste photos (people, rooms, streets, pets) turned away</span></div>
+        </div>
+        <p class="note">Be careful with these numbers. The photos are mostly clean Commons pictures, not phone photos from Indian kitchens, and I adjusted some item descriptions after looking at the mistakes. Real use, in poor light with clutter behind, will be worse. Descriptions alone, without any reference photos, get the bin right <span data-m="eval.zeroShotStream" data-f="pct">86%</span> of the time. Every number is regenerated by <code>tools/ml/build_index.mjs</code>.</p>
+      </div>
+    </section>
+
+    <section class="alt" aria-labelledby="private">
+      <div class="wrap split">
+        <div>
+          <h2 id="private">Private and offline by design</h2>
+          <p>The first time you scan, the phone downloads the AI once (about <span data-m="mb">75</span> MB, saved for next time). After that, scanning, search and voice all work with no internet. There is no server: photos are never uploaded, there is no account and no tracking. The only thing stored is your own weekly tally, on your phone.</p>
+          <p>Voice answers are recorded ahead of time for all 53 items in all three languages, so the app speaks even on phones without a Hindi or Marathi voice.</p>
+          <h3 style="margin-top:26px">Check a bin</h3>
+          <p>For housing societies and green volunteers: pick a bin, scan what is in it, and see how many items do not belong and where each should go.</p>
+        </div>
+        <div class="shots">
+          <img src="img/bin-check.jpg" alt="Check a bin: 1 of 2 items in the blue bin do not belong; a banana peel belongs in the green bin." width="780" height="1688" loading="lazy">
+          <img src="img/guide.jpg" alt="The four bins guide listing items for wet and dry waste." width="780" height="1688" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="limits">
+      <div class="wrap">
+        <h2 id="limits">Limits</h2>
+        <ul class="plain">
+          <li>It knows 53 items. Anything else gets "not sure" and a search box.</li>
+          <li>It looks at one item at a time, in the centre of the frame.</li>
+          <li>It has not yet been tested with households, waste pickers or a municipality. That is the next step.</li>
+          <li>Local rules vary. For e-waste, medicines and syringes, follow your city's collection days.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="alt" aria-labelledby="credits">
+      <div class="wrap">
+        <h2 id="credits">Credits and licences</h2>
+        <ul class="credits">
+          <li>Image model: CLIP ViT-B/32 by OpenAI (MIT), ONNX conversion by Xenova on Hugging Face.</li>
+          <li>Runs with transformers.js by Hugging Face (Apache 2.0) and ONNX Runtime Web by Microsoft (MIT).</li>
+          <li>Fonts: Mukta and Baloo 2 (SIL Open Font License 1.1).</li>
+          <li>Voice: generated on my own computer with VoiceStudio, using a designed voice (not a real person's).</li>
+          <li>Rules: Solid Waste Management Rules, 2026, Ministry of Environment, Forest and Climate Change, Gazette of India S.O. 388(E).</li>
+          <li>Reference and test photos: Wikimedia Commons, each under its own free licence (see <code>raw/commons/candidates.json</code> in the source).</li>
+          <li>Sample photos in the app (Wikimedia Commons): milk pouch by Rajaramraok (<a href="https://commons.wikimedia.org/wiki/File:Kmfmilkcurd1.jpg">CC BY 3.0</a>); banana peel by Tiia Monto (<a href="https://commons.wikimedia.org/wiki/File:Banana_peel.jpg">CC BY-SA 4.0</a>); battery by Asim18 (<a href="https://commons.wikimedia.org/wiki/File:02_-_Single_Energizer_Battery.jpg">CC BY 3.0</a>); milk carton by Olgatladi2020 (<a href="https://commons.wikimedia.org/wiki/File:A_carton_of_mik_and_cup_on_a_table_at_home.jpg">CC BY-SA 4.0</a>); CFL by Armin Kübelbeck, edit by Waugsberg (<a href="https://commons.wikimedia.org/wiki/File:Energiesparlampe_01a.jpg">CC BY-SA 3.0</a>); marigold garlands by SnapMeUp (<a href="https://commons.wikimedia.org/wiki/File:Marigold_Flowers_as_garland.jpg">CC BY 4.0</a>); chips packet by Famartin (<a href="https://commons.wikimedia.org/wiki/File:2020-09-29_21_13_53_A_bag_of_Utz_Ripples_Original_Potato_Chips_in_the_Dulles_section_of_Sterling,_Loudoun_County,_Virginia.jpg">CC BY-SA 4.0</a>); tablets by Mx. Granger (<a href="https://commons.wikimedia.org/wiki/File:Iodine_pills.jpg">CC0</a>).</li>
+          <li>Sahi Dabba's own code is MIT licensed.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">Sahi Dabba (सही डब्बा, "the right bin"). Built for India's 2026 waste rules.</div></footer>
+
+  <script>
+    // Fill the measured numbers straight from the model file, so this page never drifts from the evaluation.
+    fetch('../assets/model/protos.json').then((r) => r.json()).then((m) => {
+      document.querySelectorAll('[data-m]').forEach((el) => {
+        const v = el.dataset.m.split('.').reduce((o, k) => (o == null ? o : o[k]), m);
+        if (typeof v === 'number') el.textContent = el.dataset.f === 'pct' ? `${Math.round(v * 100)}%` : String(v);
+      });
+    }).catch(() => {});
+  </script>
+</body>
+</html>
