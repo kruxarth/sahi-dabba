@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sahi Dabba demo stage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;600;700;800&display=block">
+<style>
+  /* Laid out at 1600x900 CSS px and zoomed 1.2x, so the 1920x1080 frame is sharp and the app inside
+     still lays out at 390 px wide (it renders at device pixel ratio 1.2). */
+  :root {
+    --bg: #f5f1ea; --card: #fffdf9; --ink: #1b2233; --ink-2: #4a5268; --ink-3: #7a8196; --navy: #14213d; --saffron: #f08c00;
+    --mark: #ffe2b3; --wet: #2b8a3e; --dry: #1864ab; --san: #c92a2a; --spec: #343a40; --line: rgb(20 33 61 / .1);
+    --ease: cubic-bezier(.2, .8, .3, 1);
+  }
+  * { box-sizing: border-box; }
+  html { zoom: 1.2; }
+  html, body { margin: 0; width: 1600px; height: 900px; overflow: hidden; }
+  body { position: relative; background: var(--bg); color: var(--ink); font-family: 'Mukta', sans-serif; -webkit-font-smoothing: antialiased; }
+  .ground { position: absolute; inset: 0; background:
+    radial-gradient(900px 640px at 28% 50%, #fcfaf6 0%, rgb(252 250 246 / 0) 70%),
+    radial-gradient(760px 600px at 92% 88%, #ece3d4 0%, rgb(236 227 212 / 0) 70%),
+    radial-gradient(520px 420px at 96% 4%, #f3e6d2 0%, rgb(243 230 210 / 0) 70%); }
+  .layer { position: absolute; inset: 0; transition: opacity .7s ease; }
+  .layer.off { opacity: 0; pointer-events: none; }
+
+  /* ------------------------------------------------ phone */
+  .phone { position: absolute; left: 236px; top: 26px; padding: 12px; background: #10131c; border-radius: 56px;
+    box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .08), 0 50px 90px -46px rgb(20 33 61 / .55), 0 18px 36px -20px rgb(20 33 61 / .35);
+    transition: transform .9s var(--ease), opacity .7s ease; }
+  .layer.off .phone { transform: translateY(24px) scale(.98); }
+  .phone-screen { width: 390px; height: 824px; border-radius: 44px; overflow: hidden; background: var(--bg); display: grid; grid-template-rows: 34px 1fr; }
+  .phone-screen iframe { width: 390px; height: 790px; border: 0; display: block; }
+  .status { display: flex; align-items: center; justify-content: space-between; padding: 6px 24px 0 30px; font: 700 14px/1 'Mukta'; color: var(--ink); background: var(--bg); }
+  .status .r { display: flex; align-items: center; gap: 6px; }
+  .status svg { width: 16px; height: 16px; display: block; }
+  .status .air { display: none; align-items: center; gap: 5px; background: var(--navy); color: #fff; padding: 4px 9px 3px 7px; border-radius: 999px; font-size: 12px; }
+  .status .air svg { width: 13px; height: 13px; }
+  .phone.offline .status .air { display: inline-flex; animation: pop .5s var(--ease); }
+  .phone.offline .status .wifi { display: none; }
+
+  /* ------------------------------------------------ panel */
+  .panel { position: absolute; left: 778px; width: 716px; top: 0; bottom: 0; }
+  .pc { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 24px;
+    opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .6s var(--ease); }
+  .pc.in { opacity: 1; transform: none; }
+  .pc.out { opacity: 0; transform: translateY(-10px); }
+  .kicker { display: flex; align-items: center; gap: 12px; font: 700 18px/1 'Mukta'; letter-spacing: .12em; text-transform: uppercase; color: var(--saffron); }
+  .kicker i { font-style: normal; width: 32px; height: 32px; border-radius: 50%; background: var(--navy); color: #fff; display: grid; place-items: center; font: 800 15px/1 'Baloo 2'; letter-spacing: 0; padding-top: 2px; }
+  .title { margin: 0; font: 800 60px/1.02 'Baloo 2'; letter-spacing: -.022em; color: var(--navy); }
+  .title em { font-style: normal; background: linear-gradient(transparent 60%, var(--mark) 60%); }
+  .lede { margin: 0; font-size: 24px; line-height: 1.42; color: var(--ink-2); max-width: 640px; }
+
+  /* the answer, large, mirrored from the phone */
+  .mirror { display: grid; grid-template-columns: 74px 1fr; gap: 6px 20px; align-items: center; background: var(--card); border-radius: 24px; padding: 22px 26px 24px;
+    box-shadow: 0 1px 0 rgb(0 0 0 / .04), 0 26px 50px -34px rgb(20 33 61 / .55); border-left: 8px solid var(--c, var(--navy)); position: relative; }
+  .mirror[hidden] { display: none; }
+  .mirror .b svg { width: 64px; height: 72px; display: block; }
+  .mirror .st { font: 800 40px/1.02 'Baloo 2'; color: var(--c); letter-spacing: -.01em; }
+  .mirror .bn { font: 600 21px/1.2 'Mukta'; color: var(--ink-2); margin-top: 4px; }
+  .mirror .it { grid-column: 1 / -1; margin-top: 10px; font: 700 30px/1.15 'Baloo 2'; color: var(--navy); display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .mirror .it small { font: 600 17px/1 'Mukta'; color: var(--ink-3); background: var(--bg); padding: 6px 10px 5px; border-radius: 999px; }
+  .mirror .pr { grid-column: 1 / -1; font-size: 23px; line-height: 1.4; color: var(--ink-2); }
+  .mirror.pop { animation: pop .5s var(--ease); }
+  @keyframes pop { 0% { transform: scale(.97); } 60% { transform: scale(1.012); } 100% { transform: none; } }
+
+  .said { display: grid; gap: 6px; background: var(--card); border-radius: 24px; padding: 20px 26px 22px; box-shadow: 0 1px 0 rgb(0 0 0 / .04), 0 26px 50px -34px rgb(20 33 61 / .55); }
+  .said[hidden] { display: none; }
+  .said .lbl { font: 700 14px/1 'Mukta'; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); display: flex; align-items: center; gap: 10px; }
+  .said .s { font: 700 32px/1.32 'Baloo 2'; color: var(--navy); margin-top: 6px; }
+  .said .g { font: 500 21px/1.38 'Mukta'; color: var(--ink-2); }
+  .wave { display: inline-flex; gap: 3px; align-items: center; height: 16px; }
+  .wave b { width: 4px; height: 5px; border-radius: 2px; background: var(--saffron); }
+  .said.talking .wave b { animation: wv .7s ease-in-out infinite; }
+  .said.talking .wave b:nth-child(2) { animation-delay: .12s; }
+  .said.talking .wave b:nth-child(3) { animation-delay: .24s; }
+  .said.talking .wave b:nth-child(4) { animation-delay: .36s; }
+  @keyframes wv { 0%, 100% { height: 5px; } 50% { height: 16px; } }
+
+  .pills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pills span { font: 600 22px/1 'Mukta'; padding: 13px 19px 11px; border-radius: 999px; background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line), 0 10px 24px -18px rgb(20 33 61 / .5);
+    opacity: 0; transform: translateY(8px); transition: opacity .45s ease, transform .5s var(--ease); }
+  .pills span.in { opacity: 1; transform: none; }
+  .pills span b { color: var(--saffron); font-weight: 800; }
+
+  /* four kinds of answer */
+  .kinds { display: grid; gap: 10px; }
+  .kind { display: grid; grid-template-columns: 160px 1fr; align-items: center; gap: 16px; padding: 13px 18px 11px; border-radius: 16px; background: rgb(255 253 249 / .6);
+    box-shadow: inset 0 0 0 1px var(--line); font-size: 21px; color: var(--ink-2); transition: background .35s ease, box-shadow .35s ease, transform .45s var(--ease), opacity .35s; }
+  .kind b { font: 700 24px/1 'Baloo 2'; color: var(--navy); }
+  .kinds.focus .kind { opacity: .45; }
+  .kinds.focus .kind.on { opacity: 1; background: var(--card); box-shadow: inset 0 0 0 2px var(--saffron), 0 18px 34px -24px rgb(20 33 61 / .55); transform: translateX(8px); }
+
+  /* how it works */
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; align-items: stretch; position: relative; }
+  .node { background: var(--card); border-radius: 18px; padding: 16px 14px 14px; box-shadow: inset 0 0 0 1px var(--line), 0 16px 30px -24px rgb(20 33 61 / .5); position: relative;
+    opacity: 0; transform: translateY(10px); transition: opacity .45s ease, transform .5s var(--ease); }
+  .node.in { opacity: 1; transform: none; }
+  .node svg { width: 34px; height: 34px; display: block; color: var(--navy); margin-bottom: 10px; }
+  .node b { display: block; font: 700 21px/1.1 'Baloo 2'; color: var(--navy); }
+  .node span { display: block; font-size: 16.5px; line-height: 1.3; color: var(--ink-3); margin-top: 6px; }
+  .node:not(:last-child)::after { content: ''; position: absolute; right: -11px; top: 50%; width: 10px; height: 2px; background: var(--saffron); }
+  .node.hot { box-shadow: inset 0 0 0 2px var(--saffron), 0 16px 30px -24px rgb(20 33 61 / .5); }
+
+  /* numbers */
+  .nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .num { background: var(--card); border-radius: 20px; padding: 20px 18px 18px; box-shadow: inset 0 0 0 1px var(--line), 0 18px 34px -26px rgb(20 33 61 / .5);
+    opacity: 0; transform: translateY(12px); transition: opacity .5s ease, transform .6s var(--ease); }
+  .num.in { opacity: 1; transform: none; }
+  .num b { display: block; font: 800 62px/1 'Baloo 2'; color: var(--navy); letter-spacing: -.02em; }
+  .num span { display: block; margin-top: 8px; font: 600 20px/1.3 'Mukta'; color: var(--ink); }
+  .num small { display: block; margin-top: 6px; font-size: 16px; line-height: 1.3; color: var(--ink-3); }
+  .note { font-size: 19px; line-height: 1.45; color: var(--ink-2); border-left: 4px solid var(--saffron); padding: 2px 0 2px 14px; max-width: 660px;
+    opacity: 0; transition: opacity .6s ease; }
+  .note.in { opacity: 1; }
+
+  /* ------------------------------------------------ touch */
+  .touch { position: absolute; width: 58px; height: 58px; margin: -29px 0 0 -29px; border-radius: 50%; pointer-events: none; z-index: 50;
+    background: rgb(20 33 61 / .22); border: 3px solid rgb(255 255 255 / .95); box-shadow: 0 6px 18px rgb(0 0 0 / .25); opacity: 0; }
+  .touch.down { animation: tdown .16s ease-out forwards; }
+  .touch.up { animation: tup .55s ease-out forwards; }
+  @keyframes tdown { from { transform: scale(1.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  @keyframes tup { from { transform: scale(1); opacity: 1; } to { transform: scale(1.9); opacity: 0; } }
+
+  /* ------------------------------------------------ title card */
+  .t-wrap { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 1360px; display: grid; gap: 30px; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand svg { width: 58px; height: 58px; }
+  .brand b { font: 800 44px/1 'Baloo 2'; color: var(--navy); letter-spacing: -.015em; }
+  .brand span { font: 600 25px/1 'Mukta'; color: var(--ink-3); margin-left: 4px; padding-top: 6px; }
+  .t-wrap h1 { margin: 0; font: 800 92px/.98 'Baloo 2'; letter-spacing: -.028em; color: var(--navy); }
+  .t-wrap h1 em { font-style: normal; background: linear-gradient(transparent 62%, var(--mark) 62%); }
+  .t-sub { margin: -8px 0 6px; font-size: 28px; color: var(--ink-2); }
+  .t-sub b { color: var(--ink); font-weight: 700; }
+  .bins { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .bin4 { background: var(--card); border-radius: 24px; padding: 24px 24px 26px; border-top: 7px solid var(--c); box-shadow: 0 1px 0 rgb(0 0 0 / .04), 0 22px 44px -30px rgb(20 33 61 / .5);
+    display: grid; grid-template-columns: 58px 1fr; gap: 4px 14px; align-items: center;
+    opacity: 0; transform: translateY(16px); transition: opacity .55s ease, transform .65s var(--ease), filter .5s; }
+  .bin4.in { opacity: 1; transform: none; }
+  .bin4 svg { width: 52px; height: 59px; grid-row: span 2; }
+  .bin4 h3 { margin: 0; font: 800 34px/1 'Baloo 2'; color: var(--c); letter-spacing: -.01em; }
+  .bin4 .c { font: 600 19px/1 'Mukta'; color: var(--ink-2); }
+  .bin4 p { grid-column: 1 / -1; margin: 12px 0 0; font-size: 20px; line-height: 1.35; color: var(--ink-2); }
+  .src { font-size: 17px; color: var(--ink-3); opacity: 0; transition: opacity .6s ease; }
+  .src.in { opacity: 1; }
+  .qs { display: flex; gap: 16px; align-items: center; min-height: 66px; }
+  .qs .q { font: 700 30px/1 'Baloo 2'; color: var(--navy); background: var(--card); padding: 14px 22px 10px; border-radius: 999px; box-shadow: inset 0 0 0 2px var(--saffron), 0 16px 30px -22px rgb(20 33 61 / .5);
+    opacity: 0; transform: translateY(10px) scale(.96); transition: opacity .4s ease, transform .5s var(--ease); }
+  .qs .q.in { opacity: 1; transform: none; }
+  .qs .q i { font-style: normal; color: var(--saffron); margin-left: 4px; }
+  #title.ask .bin4 { filter: saturate(.75); }
+  .rise { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .8s var(--ease); }
+  .go .rise { opacity: 1; transform: none; }
+  .go .rise.d1 { transition-delay: .2s; }
+  .go .rise.d2 { transition-delay: .4s; }
+
+  /* ------------------------------------------------ end card */
+  #end { background: var(--navy); color: #fff; }
+  #end .glow { position: absolute; inset: 0; background: radial-gradient(800px 520px at 50% 42%, rgb(255 255 255 / .07), transparent 70%); }
+  .e-wrap { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; display: grid; justify-items: center; gap: 20px; width: 1300px; }
+  .e-wrap svg { width: 104px; height: 104px; }
+  .e-wrap h1 { margin: 0; font: 800 112px/.95 'Baloo 2'; letter-spacing: -.03em; }
+  .e-say { font: 700 38px/1.1 'Baloo 2'; color: rgb(255 255 255 / .9); }
+  .e-say span { color: var(--saffron); }
+  .e-tags { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 6px; }
+  .e-tags b { font: 600 19px/1 'Mukta'; background: rgb(255 255 255 / .12); padding: 12px 17px 10px; border-radius: 999px; }
+  .e-url { font: 800 34px/1 'Baloo 2'; margin-top: 18px; }
+  .e-url small { display: block; margin-top: 12px; font: 500 19px/1 'Mukta'; opacity: .75; }
+  #end .rise.d3 { transition-delay: .6s; }
+  #end .rise.d4 { transition-delay: .85s; }
+</style>
+</head>
+<body>
+  <div class="ground"></div>
+
+  <!-- ============================================ title -->
+  <div class="layer off" id="title">
+    <div class="t-wrap">
+      <div class="brand rise">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="15.5" height="15.5" rx="4.5" fill="#2b8a3e"/><rect x="21.5" y="3" width="15.5" height="15.5" rx="4.5" fill="#1864ab"/><rect x="3" y="21.5" width="15.5" height="15.5" rx="4.5" fill="#c92a2a"/><rect x="21.5" y="21.5" width="15.5" height="15.5" rx="4.5" fill="#343a40"/><path d="m24.6 29.2 3.3 3.3 6-6.3" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <b>Sahi Dabba</b><span lang="hi">सही डब्बा</span>
+      </div>
+      <h1 class="rise d1">India now sorts its waste<br><em>four ways.</em></h1>
+      <p class="t-sub rise d2">From <b>1 April 2026</b>, every home has to keep four streams apart.</p>
+      <div class="bins">
+        <div class="bin4" id="b1" style="--c: var(--wet)"><svg viewBox="0 0 64 72"><use href="#bin" fill="#2b8a3e" stroke="#2b8a3e"/></svg><h3>Wet</h3><div class="c">Green bin</div><p>Food, peels, tea leaves, flowers</p></div>
+        <div class="bin4" id="b2" style="--c: var(--dry)"><svg viewBox="0 0 64 72"><use href="#bin" fill="#1864ab" stroke="#1864ab"/></svg><h3>Dry</h3><div class="c">Blue bin</div><p>Plastic, paper, metal, glass, cloth</p></div>
+        <div class="bin4" id="b3" style="--c: var(--san)"><svg viewBox="0 0 64 72"><use href="#bin" fill="#c92a2a" stroke="#c92a2a"/></svg><h3>Sanitary</h3><div class="c">Red bin</div><p>Diapers, pads, condoms</p></div>
+        <div class="bin4" id="b4" style="--c: var(--spec)"><svg viewBox="0 0 64 72"><use href="#bin" fill="#343a40" stroke="#343a40"/></svg><h3>Special care</h3><div class="c">Black bin</div><p>Batteries, CFLs, medicines, paint</p></div>
+      </div>
+      <div class="qs"><span class="q" id="q1">Milk pouch<i>?</i></span><span class="q" id="q2">Tea bag<i>?</i></span><span class="q" id="q3">Dead battery<i>?</i></span></div>
+      <div class="src" id="src">Solid Waste Management Rules, 2026 · Gazette of India S.O. 388(E). Bin colours vary by city.</div>
+    </div>
+  </div>
+
+  <!-- ============================================ the app -->
+  <div class="layer off" id="appLayer">
+    <div class="phone" id="phone">
+      <div class="phone-screen">
+        <div class="status"><b>9:41</b><span class="r">
+          <span class="air"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15.5v-1.8l-7.6-4.8V4.3a1.4 1.4 0 0 0-2.8 0v4.6L3 13.7v1.8l7.6-2.4v4.6L8.8 19v1.5l3.2-.9 3.2.9V19l-1.8-1.3v-4.6Z" fill="currentColor"/></svg>Airplane mode</span>
+          <svg class="wifi" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.2a14 14 0 0 1 19 0M5.6 12.6a9.5 9.5 0 0 1 12.8 0M8.7 16a5 5 0 0 1 6.6 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="19.2" r="1.5" fill="currentColor"/></svg>
+          <svg viewBox="0 0 28 24" aria-hidden="true" style="width:22px"><rect x="1.5" y="6.5" width="21" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="3.6" y="8.6" width="14" height="6.8" rx="1.6" fill="currentColor"/><path d="M24.5 10.2v3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </span></div>
+        <iframe id="app" name="app" title="Sahi Dabba on a phone" allow="camera; autoplay"></iframe>
+      </div>
+    </div>
+    <div class="panel" id="panel"></div>
+  </div>
+
+  <!-- ============================================ end -->
+  <div class="layer off" id="end">
+    <div class="glow"></div>
+    <div class="e-wrap">
+      <svg class="rise" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="15.5" height="15.5" rx="4.5" fill="#2b8a3e"/><rect x="21.5" y="3" width="15.5" height="15.5" rx="4.5" fill="#1864ab"/><rect x="3" y="21.5" width="15.5" height="15.5" rx="4.5" fill="#c92a2a"/><rect x="21.5" y="21.5" width="15.5" height="15.5" rx="4.5" fill="#f5f1ea"/><path d="m24.6 29.2 3.3 3.3 6-6.3" fill="none" stroke="#14213d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h1 class="rise d1">Sahi Dabba</h1>
+      <div class="e-say rise d2"><span lang="hi">सही डब्बा</span> · the right bin, in your language</div>
+      <div class="e-tags rise d3"><b>Free</b><b>Works offline</b><b lang="hi">हिंदी · मराठी · English</b><b>No photo leaves the phone</b><b>Open source</b></div>
+      <div class="e-url rise d4">sahi-dabba.vercel.app<small>github.com/kruxarth/sahi-dabba</small></div>
+    </div>
+  </div>
+
+  <div class="touch" id="touch"></div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="bin" viewBox="0 0 64 72">
+      <rect x="9" y="11" width="46" height="9" rx="3.5" stroke="none"/>
+      <rect x="25" y="5" width="14" height="8" rx="3" fill="none" stroke-width="3.2"/>
+      <path d="M13 23h38l-3.6 42.4A4 4 0 0 1 43.4 69H20.6a4 4 0 0 1-4-3.6Z" stroke="none"/>
+      <path d="M25 31v29M32 31v29M39 31v29" stroke="#fff" stroke-opacity=".38" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <!-- ============================================ panels -->
+  <template id="p-scan">
+    <div class="kicker"><i>1</i>Point and know</div>
+    <h2 class="title">Point your phone.<br><em>Get the bin.</em></h2>
+    <p class="lede">One tap on the camera button. The answer names the item, the stream, the bin colour, and what to do with it.</p>
+    <div class="mirror" hidden></div>
+  </template>
+  <template id="p-samples">
+    <div class="kicker"><i>2</i>53 everyday items</div>
+    <h2 class="title">From chai patti<br><em>to power banks.</em></h2>
+    <div class="mirror" hidden></div>
+  </template>
+  <template id="p-unsure">
+    <div class="kicker"><i>3</i>Honest when unsure</div>
+    <h2 class="title">A confident wrong answer<br><em>is worse than none.</em></h2>
+    <div class="kinds">
+      <div class="kind" data-k="sure"><b>Sure</b><span>The item and its bin</span></div>
+      <div class="kind" data-k="probably"><b>Probably</b><span>The bin, plus the look-alikes to pick from</span></div>
+      <div class="kind" data-k="unsure"><b>Not sure</b><span>A short list to choose from, or search</span></div>
+      <div class="kind" data-k="none"><b>Not waste</b><span>People, rooms, pets: turned away, not guessed</span></div>
+    </div>
+  </template>
+  <template id="p-langs">
+    <div class="kicker"><i>4</i>Your language</div>
+    <h2 class="title">Hindi, Marathi, English.<br><em>Read out loud.</em></h2>
+    <p class="lede">Every answer is recorded ahead of time in all three languages, so it speaks even on phones without a Hindi or Marathi voice.</p>
+    <div class="said" hidden><div class="lbl"><span class="wave"><b></b><b></b><b></b><b></b></span>Sahi Dabba says</div><div class="s"></div><div class="g"></div></div>
+  </template>
+  <template id="p-search">
+    <div class="kicker"><i>5</i>No camera? Search</div>
+    <h2 class="title">Type it the way<br><em>you say it.</em></h2>
+    <div class="pills"><span>doodh ki thaili</span><span>tubelight</span><span>chai patti</span><span lang="hi">दूध की थैली</span><span lang="mr">बॅटरी</span></div>
+    <div class="mirror" hidden></div>
+  </template>
+  <template id="p-none">
+    <div class="kicker"><i>6</i>Knows what it doesn't know</div>
+    <h2 class="title">Not waste?<br><em>It won't pretend.</em></h2>
+    <p class="lede">A separate check for people, rooms, streets and pets turned away all 51 such test photos, instead of forcing them into a bin.</p>
+  </template>
+  <template id="p-audit">
+    <div class="kicker"><i>7</i>Check a bin</div>
+    <h2 class="title">Sorting, checked<br><em>in a minute.</em></h2>
+    <p class="lede">For housing societies and green volunteers: pick a bin, scan what is in it, and see what does not belong, and where it should go.</p>
+  </template>
+  <template id="p-private">
+    <div class="kicker"><i>8</i>On the phone, not a server</div>
+    <h2 class="title">The AI runs<br><em>on the phone.</em></h2>
+    <div class="flow">
+      <div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.3l1.5-2h5.4l1.5 2h2.3A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.5"/></svg><b>Camera frame</b><span>stays in the browser</span></div>
+      <div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2.5v3M15 2.5v3M9 18.5v3M15 18.5v3M2.5 9h3M2.5 15h3M18.5 9h3M18.5 15h3"/></svg><b>CLIP image model</b><span>WebAssembly, on the CPU</span></div>
+      <div class="node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg><b>53 item references</b><span>from text and reviewed photos</span></div>
+      <div class="node"><svg viewBox="0 0 64 72"><use href="#bin" fill="#14213d" stroke="#14213d"/></svg><b>Bin and what to do</b><span>in Hindi, Marathi or English</span></div>
+    </div>
+    <div class="pills"><span><b>0</b> photos uploaded</span><span>Works offline</span><span>No account</span><span>75 MB, downloaded once</span></div>
+  </template>
+  <template id="p-numbers">
+    <div class="kicker"><i>9</i>Measured, not promised</div>
+    <h2 class="title">Tested on <em>509 photos</em><br>of 53 items.</h2>
+    <div class="nums">
+      <div class="num"><b>89%</b><span>right bin</span><small>every photo held out of the references it was tested against</small></div>
+      <div class="num"><b>95%</b><span>right bin when it answers on its own</span><small>it does for 84% of photos; the rest get a short list</small></div>
+      <div class="num"><b>51 / 51</b><span>not-waste photos turned away</span><small>people, rooms, streets, pets</small></div>
+    </div>
+    <p class="note">Clean Wikimedia Commons photos, not phone photos from Indian kitchens. Real use will be harder; testing with households is next.</p>
+  </template>
+
+<script>
+  // The demo starts in English with spoken answers off (the narrator talks; "Listen" is tapped on purpose).
+  localStorage.setItem('sahi-dabba:v1', JSON.stringify({ lang: 'en', voice: false, auto: false, log: [], audits: [] }));
+
+  const $ = (s) => document.querySelector(s);
+  const now = () => performance.timeOrigin + performance.now();
+  window.stageLog = [];
+  const mark = (type, data = {}) => { stageLog.push({ type, t: now(), ...data }); };
+
+  // Log every clip the app plays, so build.py can put the same audio at the same moment.
+  const ready = new Promise((res) => {
+    $('#app').addEventListener('load', () => {
+      const w = $('#app').contentWindow;
+      const play = w.HTMLMediaElement.prototype.play;
+      w.HTMLMediaElement.prototype.play = function () {
+        if (this.tagName === 'VIDEO' || !(this.currentSrc || this.src)) return play.call(this);   // the camera
+        const src = new URL(this.currentSrc || this.src, w.location.href).pathname;
+        stageLog.push({ type: 'speak', t: w.performance.timeOrigin + w.performance.now(), src });
+        const said = document.querySelector('.pc.in .said');
+        if (said) {
+          said.classList.add('talking');
+          this.addEventListener('ended', () => said.classList.remove('talking'), { once: true });
+          this.addEventListener('pause', () => said.classList.remove('talking'), { once: true });
+        }
+        return play.call(this);
+      };
+      const pause = w.HTMLMediaElement.prototype.pause;
+      w.HTMLMediaElement.prototype.pause = function () {
+        if (this.tagName !== 'VIDEO' && (this.currentSrc || this.src) && !this.paused && !this.ended) {
+          stageLog.push({ type: 'stop', t: w.performance.timeOrigin + w.performance.now(), src: new URL(this.currentSrc || this.src, w.location.href).pathname });
+        }
+        return pause.call(this);
+      };
+      res();
+    }, { once: true });
+  });
+  $('#app').src = '/';
+
+  let pc = null;
+  window.stage = {
+    ready, mark, now,
+    show(id) {
+      document.querySelectorAll('.layer').forEach((l) => l.classList.toggle('off', l.id !== id));
+      const l = $('#' + id); requestAnimationFrame(() => l.classList.add('go'));
+      mark('show', { id });
+    },
+    bin(i) { $('#b' + i).classList.add('in'); },
+    ask(i) { $('#title').classList.add('ask'); $('#q' + i).classList.add('in'); },
+    src() { $('#src').classList.add('in'); },
+    panel(name) {
+      const old = pc;
+      if (old) { old.classList.remove('in'); old.classList.add('out'); setTimeout(() => old.remove(), 600); }
+      pc = document.createElement('div');
+      pc.className = 'pc';
+      pc.appendChild($('#p-' + name).content.cloneNode(true));
+      $('#panel').appendChild(pc);
+      const el = pc;
+      setTimeout(() => el.classList.add('in'), old ? 240 : 30);
+      mark('panel', { name });
+    },
+    reveal(sel) { pc?.querySelectorAll(sel).forEach((n) => n.classList.add('in')); },
+    revealOne(sel, i) { pc?.querySelectorAll(sel)[i]?.classList.add('in'); },
+    focus(k) {
+      const ks = pc?.querySelector('.kinds'); if (!ks) return;
+      ks.classList.add('focus');
+      ks.querySelectorAll('.kind').forEach((n) => n.classList.toggle('on', n.dataset.k === k));
+    },
+    hot(i) { pc?.querySelectorAll('.node').forEach((n, j) => n.classList.toggle('hot', j === i)); },
+    mirror(a) {
+      const el = pc?.querySelector('.mirror'); if (!el) return;
+      el.hidden = false;
+      el.style.setProperty('--c', a.colour);
+      el.innerHTML = `<div class="b"><svg viewBox="0 0 64 72"><use href="#bin" fill="${a.colour}" stroke="${a.colour}"/></svg></div>
+        <div><div class="st"></div><div class="bn"></div></div>
+        ${a.item ? '<div class="it"><span class="nm"></span></div>' : ''}${a.prep ? '<div class="pr"></div>' : ''}`;
+      el.querySelector('.st').textContent = a.stream;
+      el.querySelector('.bn').textContent = a.bin;
+      if (a.item) {
+        el.querySelector('.nm').textContent = a.item;
+        if (a.conf) { const s = document.createElement('small'); s.textContent = a.conf; el.querySelector('.it').appendChild(s); }
+      }
+      if (a.prep) el.querySelector('.pr').textContent = a.prep;
+      el.lang = a.lang || 'en';
+      el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+    },
+    said(s, g, lang) {
+      const el = pc?.querySelector('.said'); if (!el) return;
+      el.hidden = false;
+      el.querySelector('.s').textContent = s; el.querySelector('.s').lang = lang || 'en';
+      el.querySelector('.g').textContent = g || ''; el.querySelector('.g').hidden = !g;
+    },
+    offline(on) { $('#phone').classList.toggle('offline', on); },
+    touchDown(x, y) { const t = $('#touch'), z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1; t.style.left = x / z + 'px'; t.style.top = y / z + 'px'; t.className = 'touch'; void t.offsetWidth; t.className = 'touch down'; },
+    touchUp() { const t = $('#touch'); t.className = 'touch down up'; },
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Sahi Dabba gallery</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;600;700&display=block">
+<style>
+  /* Devpost gallery images, 3:2. Render with tools/render_gallery.py (one slide per ?s=name). */
+  :root { --bg: #f5f1ea; --card: #fffdf9; --ink: #1b2233; --ink-2: #4a5268; --ink-3: #7a8196; --navy: #14213d; --saffron: #f08c00; --mark: #ffe2b3;
+    --wet: #2b8a3e; --dry: #1864ab; --san: #c92a2a; --spec: #343a40; --line: rgb(20 33 61 / .1); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { width: 1500px; height: 1000px; overflow: hidden; background: var(--bg); color: var(--ink); font-family: 'Mukta', sans-serif; position: relative; -webkit-font-smoothing: antialiased; }
+  .ground { position: absolute; inset: 0; background: radial-gradient(800px 600px at 72% 50%, #fcfaf6, rgb(252 250 246 / 0) 70%), radial-gradient(700px 500px at 6% 96%, #ece3d4, rgb(236 227 212 / 0) 70%); }
+  .text { position: absolute; left: 96px; top: 0; bottom: 0; width: 760px; display: flex; flex-direction: column; justify-content: center; gap: 26px; }
+  .brand { display: flex; align-items: center; gap: 12px; font: 800 30px/1 'Baloo 2'; color: var(--navy); }
+  .brand svg { width: 42px; height: 42px; }
+  .brand span { font: 600 20px/1 'Mukta'; color: var(--ink-3); padding-top: 4px; }
+  .kicker { font: 700 19px/1 'Mukta'; letter-spacing: .12em; text-transform: uppercase; color: var(--saffron); }
+  h1 { margin: 0; font: 800 76px/1.0 'Baloo 2'; letter-spacing: -.025em; color: var(--navy); }
+  h1 em { font-style: normal; background: linear-gradient(transparent 60%, var(--mark) 60%); }
+  .lede { margin: 0; font-size: 27px; line-height: 1.42; color: var(--ink-2); max-width: 720px; }
+  .bins { display: flex; gap: 10px; flex-wrap: wrap; }
+  .bins b { color: #fff; font: 700 22px/1 'Mukta'; padding: 13px 18px 11px; border-radius: 14px; }
+  .kinds { display: grid; gap: 10px; max-width: 700px; }
+  .kinds div { display: grid; grid-template-columns: 150px 1fr; gap: 14px; align-items: center; background: var(--card); border-radius: 16px; padding: 14px 18px 12px; box-shadow: inset 0 0 0 1px var(--line); font-size: 21px; color: var(--ink-2); }
+  .kinds b { font: 700 24px/1 'Baloo 2'; color: var(--navy); }
+  .kinds div.on { box-shadow: inset 0 0 0 2px var(--saffron); }
+  .nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 740px; }
+  .nums div { background: var(--card); border-radius: 18px; padding: 18px 18px 16px; box-shadow: inset 0 0 0 1px var(--line); }
+  .nums b { display: block; font: 800 54px/1 'Baloo 2'; color: var(--navy); }
+  .nums span { display: block; margin-top: 8px; font: 600 19px/1.3 'Mukta'; color: var(--ink-2); }
+  .pills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pills span { font: 600 21px/1 'Mukta'; padding: 12px 17px 10px; border-radius: 999px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+  .small { font-size: 18px; color: var(--ink-3); }
+  .phone { position: absolute; right: 120px; top: 50%; transform: translateY(-50%); width: 430px; padding: 12px; background: #10131c; border-radius: 58px;
+    box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .08), 0 50px 90px -46px rgb(20 33 61 / .55), 0 18px 36px -20px rgb(20 33 61 / .35); }
+  .phone img { display: block; width: 100%; border-radius: 46px; }
+</style></head>
+<body>
+<div class="ground"></div>
+<div class="text" id="text"></div>
+<div class="phone"><img id="shot" alt=""></div>
+<script>
+  const logo = '<svg viewBox="0 0 40 40"><rect x="3" y="3" width="15.5" height="15.5" rx="4.5" fill="#2b8a3e"/><rect x="21.5" y="3" width="15.5" height="15.5" rx="4.5" fill="#1864ab"/><rect x="3" y="21.5" width="15.5" height="15.5" rx="4.5" fill="#c92a2a"/><rect x="21.5" y="21.5" width="15.5" height="15.5" rx="4.5" fill="#343a40"/><path d="m24.6 29.2 3.3 3.3 6-6.3" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const brand = `<div class="brand">${logo}Sahi Dabba <span lang="hi">सही डब्बा</span></div>`;
+  const S = {
+    scan: { shot: '03-camera-result', html: `${brand}<div class="kicker">India's four-bin rule, 2026</div>
+      <h1>Point your phone.<br><em>Get the bin.</em></h1>
+      <p class="lede">Sahi Dabba names the item, the stream, the bin colour and what to do with it, in Hindi, Marathi or English.</p>
+      <div class="bins"><b style="background:var(--wet)">Wet · green</b><b style="background:var(--dry)">Dry · blue</b><b style="background:var(--san)">Sanitary · red</b><b style="background:var(--spec)">Special care · black</b></div>` },
+    unsure: { shot: '04-sample-tetra_pak', html: `${brand}<div class="kicker">Honest when unsure</div>
+      <h1 style="font-size:64px">A confident wrong answer<br><em>is worse than none.</em></h1>
+      <div class="kinds"><div><b>Sure</b>The item and its bin</div><div class="on"><b>Probably</b>The bin, plus the look-alikes to pick from</div><div><b>Not sure</b>A short list to choose from, or search</div><div><b>Not waste</b>People, rooms, pets: turned away, not guessed</div></div>` },
+    langs: { shot: '07-hindi-result', html: `${brand}<div class="kicker">Your language</div>
+      <h1>Hindi, Marathi, English.<br><em>Read out loud.</em></h1>
+      <p class="lede">159 answers recorded ahead of time, so it speaks even on phones without a Hindi or Marathi voice. Search works the way people talk:</p>
+      <div class="pills"><span>doodh ki thaili</span><span>tubelight</span><span>chai patti</span><span lang="hi">दूध की थैली</span></div>` },
+    audit: { shot: '10-audit', html: `${brand}<div class="kicker">Check a bin</div>
+      <h1>Sorting, checked<br><em>in a minute.</em></h1>
+      <p class="lede">For housing societies and green volunteers: pick a bin, scan what is in it, and see what does not belong, and where it should go.</p>` },
+    private: { shot: '02-camera', html: `${brand}<div class="kicker">On the phone, not a server</div>
+      <h1>The AI runs<br><em>on the phone.</em></h1>
+      <p class="lede">OpenAI's CLIP image model runs in the browser with WebAssembly. No photo is uploaded, no account, and it works offline after a one-time 75 MB download.</p>
+      <div class="nums"><div><b>89%</b><span>right bin</span></div><div><b>95%</b><span>right bin when it answers on its own</span></div><div><b>51/51</b><span>not-waste photos turned away</span></div></div>
+      <p class="small">Leave-one-out test on 509 reviewed Wikimedia Commons photos of 53 items. Real kitchens will be harder.</p>` },
+  };
+  const s = S[new URLSearchParams(location.search).get('s')] || S.scan;
+  document.getElementById('text').innerHTML = s.html;
+  document.getElementById('shot').src = `e2e/shots/${s.shot}.png`;
+</script>
+</body></html>

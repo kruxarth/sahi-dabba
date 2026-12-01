@@ -1,0 +1,137 @@
+WEBVTT
+
+1
+00:00:01.306 --> 00:00:06.083
+Since April 2026, every home in India has to sort its waste four ways:
+
+2
+00:00:06.083 --> 00:00:08.572
+wet, dry, sanitary, and special care.
+
+3
+00:00:09.086 --> 00:00:10.478
+On paper, that's simple.
+
+4
+00:00:10.818 --> 00:00:12.230
+At the bin, it isn't.
+
+5
+00:00:12.570 --> 00:00:14.251
+Where does a milk pouch go?
+
+6
+00:00:14.591 --> 00:00:15.311
+A tea bag?
+
+7
+00:00:15.651 --> 00:00:16.560
+A dead battery?
+
+8
+00:00:18.397 --> 00:00:19.683
+Sahi Dabba tells you.
+
+9
+00:00:20.023 --> 00:00:22.537
+Point your phone at the thing in your hand.
+
+10
+00:00:23.036 --> 00:00:27.592
+Banana peel: wet waste, green bin, and one line on what to do with it.
+
+11
+00:00:29.386 --> 00:00:32.318
+A milk pouch is dry waste, once it's rinsed.
+
+12
+00:00:32.658 --> 00:00:35.595
+A battery is special care, never in with the rest.
+
+13
+00:00:37.464 --> 00:00:39.621
+When it isn't sure, it says so.
+
+14
+00:00:39.961 --> 00:00:42.470
+A milk carton looks a lot like a pouch,
+
+15
+00:00:42.470 --> 00:00:45.416
+so it answers: probably dry, and lets you pick.
+
+16
+00:00:47.709 --> 00:00:52.683
+Every answer comes in Hindi, Marathi, or English, and it can read it out loud.
+
+17
+00:00:53.342 --> 00:00:55.625
+[Sahi Dabba, in Hindi] दूध की थैली. नीला डब्बा,
+
+18
+00:00:55.625 --> 00:00:59.240
+सूखा कचरा. पूरी काट कर खोलें, धोकर सुखाएँ। साफ़ दूध की थैली रीसायकल होती है।
+
+19
+00:01:03.430 --> 00:01:06.173
+[Sahi Dabba, in Marathi] दुधाची पिशवी. निळा डबा, सुका कचरा.
+
+20
+00:01:06.969 --> 00:01:07.793
+No camera?
+
+21
+00:01:08.133 --> 00:01:10.700
+Type it the way you'd say it, even in Hinglish.
+
+22
+00:01:12.390 --> 00:01:16.497
+Show it something that isn't waste, and it says so, instead of guessing.
+
+23
+00:01:18.154 --> 00:01:22.007
+For housing societies, Check a bin turns sorting into a quick audit.
+
+24
+00:01:22.214 --> 00:01:25.158
+Scan what's in a bin, and see what doesn't belong.
+
+25
+00:01:32.611 --> 00:01:34.479
+All of this runs on the phone.
+
+26
+00:01:34.819 --> 00:01:38.207
+OpenAI's CLIP image model works right inside the browser,
+
+27
+00:01:38.207 --> 00:01:39.902
+so photos are never uploaded.
+
+28
+00:01:40.242 --> 00:01:43.069
+After a one-time download, it works with no internet.
+
+29
+00:01:44.969 --> 00:01:47.453
+On 509 test photos of 53 items,
+
+30
+00:01:47.453 --> 00:01:51.101
+it picked the right bin 89 percent of the time,
+
+31
+00:01:51.101 --> 00:01:54.397
+and 95 percent when it answered on its own.
+
+32
+00:01:59.343 --> 00:02:00.188
+Sahi Dabba.
+
+33
+00:02:00.528 --> 00:02:02.607
+The right bin, in your language.
+
+34
+00:02:02.947 --> 00:02:05.802
+Try it free at sahi-dabba.vercel.app.

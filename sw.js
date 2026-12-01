@@ -1,6 +1,6 @@
 // Sahi Dabba service worker: the app, the search and the item guide work without internet.
 // The AI model itself is cached by transformers.js (Cache Storage "transformers-cache") on first use.
-const VERSION = 'sahi-5c1e2adce3';
+const VERSION = 'sahi-7ac18f1133';
 const SHELL = [
  "./",
  "index.html",

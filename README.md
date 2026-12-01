@@ -2,7 +2,7 @@
 
 **Sahi Dabba** (सही डब्बा, *the right bin*) tells you which of India's four waste bins an item goes in. Point your phone camera at a milk pouch, a tube light or a used diaper and it names the bin, says how to prepare the item, and reads the answer out in **Hindi, Marathi or English**. The AI runs on the phone: it works offline and never uploads a photo.
 
-**Live app:** https://sahi-dabba.vercel.app · **About:** https://sahi-dabba.vercel.app/about/ · **Code:** https://github.com/kruxarth/sahi-dabba
+**Live app:** https://sahi-dabba.vercel.app · **Demo video (2 min):** https://youtu.be/LAf0LBn-7XY · **About:** https://sahi-dabba.vercel.app/about/ · **Code:** https://github.com/kruxarth/sahi-dabba
 
 ![The answer card for a banana peel scanned with the camera: wet waste, green bin](about/img/scan-banana.jpg)
 
@@ -60,7 +60,7 @@ Rebuild the model prototypes and the evaluation (needs Node 22+):
 cd tools/ml && npm install && node build_index.mjs q4 --write
 ```
 
-Other tools: `tools/ml/fetch_commons.py` (candidate photos and licences), `tools/gen_voice.py` (voice clips with a local VoiceStudio server), `tools/e2e/test_e2e.py` (Playwright end-to-end test with a fake camera), `tools/build-sw.mjs` (offline service worker).
+Other tools: `tools/ml/fetch_commons.py` (candidate photos and licences), `tools/gen_voice.py` (voice clips with a local VoiceStudio server), `tools/e2e/test_e2e.py` (Playwright end-to-end test with a fake camera), `tools/build-sw.mjs` (offline service worker), `tools/video/` (the demo video: narration with a designed VoiceStudio voice, the real app driven in headless Chrome inside `stage.html`, assembled with ffmpeg; see `record.py`), `tools/render_gallery.py` (gallery images).
 
 ## Files
 

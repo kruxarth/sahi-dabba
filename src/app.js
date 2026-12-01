@@ -179,7 +179,7 @@ function openResult(res, repaint = false) {
       </div>`;
     if (item) {
       const tags = [item.r ? t('recyclable') : '', item.e ? t('ewaste') : ''].filter(Boolean).map((x) => `<span class="tag">${x}</span>`).join('');
-      const conf = res.via === 'scan' || res.via === 'photo' ? `<span class="conf">${t('sure', { pct: Math.round(res.p * 100) })}</span>` : '';
+      const conf = res.via === 'scan' || res.via === 'photo' ? `<span class="conf">${t('sure', { pct: Math.min(99, Math.round(res.p * 100)) })}</span>` : '';
       body = `${head}
         <div class="what"><h2>${L(item.name)}</h2>${conf}</div>
         <p class="prep">${L(item.prep)}</p>
@@ -206,7 +206,7 @@ function closeResult() {
   sheet.classList.remove('open');
   lastResult = null;
   setTimeout(() => { sheet.hidden = true; }, 200);
-  speechSynthesis?.cancel?.();
+  speechSynthesis?.cancel?.(); audioEl?.pause();
   if (stream && !$('#view-scan').hidden) { still().hidden = true; video().hidden = false; startLive(); }
 }
 
@@ -315,7 +315,10 @@ function wire() {
   $('#btn-scan').addEventListener('click', () => (stream || !still().hidden ? scanNow() : startCamera()));
   $('#btn-photo').addEventListener('click', () => $('#file').click());
   $('#file').addEventListener('change', (e) => { const f = e.target.files?.[0]; if (f) showStill(URL.createObjectURL(f)); e.target.value = ''; });
-  $('#btn-samples').addEventListener('click', () => { const g = $('#samples'); g.hidden = !g.hidden; });
+  $('#btn-samples').addEventListener('click', () => {
+    const g = $('#samples'); g.hidden = !g.hidden;
+    if (!g.hidden) g.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });   // clear of the tab bar on short phones
+  });
   $('#samples').innerHTML = SAMPLES.map((id) => `<button data-sample="${id}"><img src="assets/samples/${id}.jpg" alt="" loading="lazy"></button>`).join('');
   $('#samples').addEventListener('click', (e) => { const b = e.target.closest('[data-sample]'); if (b) { $('#samples').hidden = true; showStill(`assets/samples/${b.dataset.sample}.jpg`); } });
   $('#setup-go').addEventListener('click', () => { ensureModel().then((ok) => ok && !stream && startCamera()); });

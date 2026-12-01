@@ -19,3 +19,16 @@ tools/e2e/shots/
 tools/e2e/*.y4m
 NEXT.md
 vendor/
+tools/video/frames/
+tools/video/parts/
+tools/video/.profile/
+tools/video/*.wav
+tools/video/*.mp4
+tools/video/*.srt
+tools/video/*.vtt
+tools/video/frames.txt
+tools/video/timeline.json
+tools/video/chapters.json
+tools/video/fail.png
+tools/video/youtube-final.md
+tools/video/n[0-9]*.json

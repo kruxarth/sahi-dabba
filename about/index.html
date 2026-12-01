@@ -52,6 +52,10 @@
     .hero .row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
     .phone { justify-self: center; width: min(340px, 100%); border-radius: 40px; background: #0d1424; padding: 10px; box-shadow: 0 34px 60px -30px rgb(13 22 42 / .6); }
     .phone img { border-radius: 31px; }
+    .demo { padding: 8px 0 64px; }
+    .demo h2 { font-size: clamp(26px, 3.4vw, 34px); }
+    .video { margin-top: 18px; border-radius: 22px; overflow: hidden; background: #0d1424; aspect-ratio: 16 / 9; box-shadow: 0 34px 60px -34px rgb(13 22 42 / .55); }
+    .video video { display: block; width: 100%; height: 100%; }
     .facts { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 22px; color: var(--ink-2); font-size: 17px; }
     .facts span::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--saffron); margin-right: 8px; vertical-align: middle; }
 
@@ -113,9 +117,21 @@
           <div class="row"><a class="btn solid" href="../">Try it now</a><a class="btn" href="#how">How it works</a><a class="btn" href="https://github.com/kruxarth/sahi-dabba">Source code</a></div>
           <div class="facts"><span>AI runs on the phone</span><span>Works offline</span><span>No photo leaves the phone</span><span>No account</span></div>
         </div>
-        <div class="phone"><img src="img/scan-banana.jpg" alt="Sahi Dabba showing a banana peel scanned with the camera: Wet waste, Green bin, Banana peel, 100% sure, with Listen and Sorted it buttons." width="780" height="1688"></div>
+        <div class="phone"><img src="img/scan-banana.jpg" alt="Sahi Dabba showing a banana peel scanned with the camera: Wet waste, Green bin, Banana peel, 99% sure, with Listen and Sorted it buttons." width="780" height="1688"></div>
       </div>
     </div>
+
+    <section class="demo" aria-labelledby="demoh">
+      <div class="wrap">
+        <h2 id="demoh">See it work, in two minutes</h2>
+        <div class="video">
+          <video controls preload="none" playsinline poster="img/video-poster.jpg">
+            <source src="sahi-dabba-demo.mp4" type="video/mp4">
+            <track kind="captions" src="sahi-dabba-demo.vtt" srclang="en" label="English" default>
+          </video>
+        </div>
+      </div>
+    </section>
 
     <section class="alt" aria-labelledby="rule">
       <div class="wrap">

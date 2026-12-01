@@ -4,13 +4,17 @@ local VoiceStudio server, so the app speaks even on phones without a Marathi or 
 Reads raw/voice_manifest.json (one entry per item and language), writes assets/voice/<lang>/<id>.mp3
 and assets/voice/index.json. Re-runnable: finished clips are skipped.
 """
-import json, os, re, subprocess, time, pathlib
+import json, os, re, subprocess, sys, time, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 API = os.environ.get("VS_API", "http://127.0.0.1:3900/generate")
 PROFILE = os.environ.get("VS_PROFILE", "62a7d907")  # "Sahi Dabba guide voice": designed, female, young adult
 STEPS = os.environ.get("VS_STEPS", "16")
 manifest = json.loads((ROOT / "raw/voice_manifest.json").read_text())
+# Optional filter, e.g. `python3 tools/gen_voice.py mr:milk_pouch hi:battery` renders just those first.
+only = {tuple(a.split(":", 1)) for a in sys.argv[1:]}
+if only:
+    manifest = [m for m in manifest if (m["lang"], m["id"]) in only]
 
 
 def sh(args):

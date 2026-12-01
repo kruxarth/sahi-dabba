@@ -1,0 +1,16 @@
+[
+ ["n1", "Since April 2026, every home in India has to sort its waste four ways: wet, dry, sanitary, and special care.", "Since April twenty twenty-six, every home in India has to sort its waste four ways: wet, dry, sanitary, and special care."],
+ ["n2", "On paper, that's simple. At the bin, it isn't. Where does a milk pouch go? A tea bag? A dead battery?"],
+ ["n3", "Sahi Dabba tells you. Point your phone at the thing in your hand."],
+ ["n4", "Banana peel: wet waste, green bin, and one line on what to do with it."],
+ ["n5", "A milk pouch is dry waste, once it's rinsed. A battery is special care, never in with the rest."],
+ ["n6", "When it isn't sure, it says so. A milk carton looks a lot like a pouch, so it answers: probably dry, and lets you pick."],
+ ["n7", "Every answer comes in Hindi, Marathi, or English, and it can read it out loud."],
+ ["n8", "No camera? Type it the way you'd say it, even in Hinglish."],
+ ["n9", "Show it something that isn't waste, and it says so, instead of guessing."],
+ ["n10a", "For housing societies, Check a bin turns sorting into a quick audit."],
+ ["n10b", "Scan what's in a bin, and see what doesn't belong."],
+ ["n11", "All of this runs on the phone. OpenAI's CLIP image model works right inside the browser, so photos are never uploaded. After a one-time download, it works with no internet.", "All of this runs on the phone. Open A I's Clip image model works right inside the browser, so photos are never uploaded. After a one-time download, it works with no internet."],
+ ["n12", "On 509 test photos of 53 items, it picked the right bin 89 percent of the time, and 95 percent when it answered on its own.", "On five hundred and nine test photos of fifty-three items, it picked the right bin eighty-nine percent of the time, and ninety-five percent when it answered on its own."],
+ ["n13", "Sahi Dabba. The right bin, in your language. Try it free at sahi-dabba.vercel.app.", "Sahi Dabba. The right bin, in your language. Try it free, at sahi dabba dot vercel dot app."]
+]
