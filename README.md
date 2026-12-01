@@ -2,7 +2,7 @@
 
 **Sahi Dabba** (सही डब्बा, *the right bin*) tells you which of India's four waste bins an item goes in. Point your phone camera at a milk pouch, a tube light or a used diaper and it names the bin, says how to prepare the item, and reads the answer out in **Hindi, Marathi or English**. The AI runs on the phone: it works offline and never uploads a photo.
 
-**Live app:** https://sahi-dabba.vercel.app · **About:** https://sahi-dabba.vercel.app/about/
+**Live app:** https://sahi-dabba.vercel.app · **About:** https://sahi-dabba.vercel.app/about/ · **Code:** https://github.com/kruxarth/sahi-dabba
 
 ![The answer card for a banana peel scanned with the camera: wet waste, green bin](about/img/scan-banana.jpg)
 
