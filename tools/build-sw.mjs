@@ -15,7 +15,11 @@ const shell = [
 // re-recorded clip is a new URL past every cache. When raw/voice-check.json exists (tools/check_voice.py),
 // clips that failed the listen-back check or changed since it ran are held back: the app then uses the
 // phone's own voice for them.
-const PASS = 0.85;
+// A clip passes when it matches its whole answer (score) and most of its opening, the item and its bin (head).
+// Whisper spells Marathi loosely (ळ as ल, आणि as अनी), so sound Marathi clips score lower.
+const PASS = { hi: 0.85, mr: 0.78, en: 0.85 };
+const HEAD = { hi: 0.8, mr: 0.65, en: 0.8 };
+const passes = (r, lang) => r.score >= PASS[lang] && (r.head ?? 1) >= HEAD[lang];
 const checkFile = join(root, 'raw/voice-check.json');
 const checked = existsSync(checkFile) ? new Map(JSON.parse(readFileSync(checkFile, 'utf8')).map((r) => [`${r.lang}/${r.id}`, r])) : null;
 const voice = {}, held = [];
@@ -24,7 +28,7 @@ for (const lang of ['en', 'hi', 'mr']) {
   for (const f of list(`assets/voice/${lang}`, /\.mp3$/).sort()) {
     const id = f.split('/').pop().slice(0, -4), key = `${lang}/${id}`, r = checked?.get(key);
     const fresh = r && Math.abs(r.mtime * 1000 - statSync(join(root, f)).mtimeMs) < 10;
-    if (checked && !(fresh && r.score >= PASS)) { held.push(fresh ? `${key}(${r.score})` : key); continue; }
+    if (checked && !(fresh && passes(r, lang))) { held.push(fresh ? `${key}(${r.score}/${r.head ?? '-'})` : key); continue; }
     voice[lang][id] = createHash('sha1').update(readFileSync(join(root, f))).digest('hex').slice(0, 8);
   }
 }

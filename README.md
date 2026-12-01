@@ -60,7 +60,7 @@ Rebuild the model prototypes and the evaluation (needs Node 22+):
 cd tools/ml && npm install && node build_index.mjs q4 --write
 ```
 
-Other tools: `tools/ml/fetch_commons.py` (candidate photos and licences), `tools/gen_voice.py` (voice clips with a local VoiceStudio server), `tools/e2e/test_e2e.py` (Playwright end-to-end test with a fake camera), `tools/build-sw.mjs` (offline service worker), `tools/video/` (the demo video: narration with a designed VoiceStudio voice, the real app driven in headless Chrome inside `stage.html`, assembled with ffmpeg; see `record.py`), `tools/render_gallery.py` (gallery images).
+Other tools: `tools/ml/fetch_commons.py` (candidate photos and licences), `tools/gen_voice.py` (voice clips with a local VoiceStudio server), `tools/check_voice.py` (listens back to every clip with Whisper and scores it against its script; `build-sw.mjs` only lists clips that pass), `tools/fix_voice.py` (re-renders a failed clip one sentence at a time), `tools/e2e/test_e2e.py` (Playwright end-to-end test with a fake camera), `tools/build-sw.mjs` (offline service worker and the voice clip list), `tools/video/` (the demo video: narration with a designed VoiceStudio voice, the real app driven in headless Chrome inside `stage.html`, assembled with ffmpeg; see `record.py`), `tools/render_gallery.py` (gallery images).
 
 ## Files
 

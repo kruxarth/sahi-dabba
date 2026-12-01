@@ -11,6 +11,7 @@ Clips below the threshold can be re-rendered sentence by sentence with tools/fix
 """
 import difflib, json, pathlib, re, sys, unicodedata
 from faster_whisper import WhisperModel
+from voice_text import sentences, speakable
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "raw/voice-check.json"
@@ -25,6 +26,15 @@ def norm(s):
     s = s.translate(str.maketrans("ीूेैोौ", "िुेेोो"))                 # long vowel signs -> short
     s = re.sub(r"[\s.,;:!?।॥'\"“”‘’()\[\]\-–—…/]", "", s)        # punctuation and spaces (keeps vowel signs)
     return s
+
+
+def judge(m, heard):
+    """Similarity to the whole answer, and the share of its opening (the item and its bin) that was heard."""
+    text = speakable(m["text"], m["lang"])
+    a, h, b = norm(text), norm(" ".join(sentences(text)[:2])), norm(heard)
+    score = difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
+    got = sum(x.size for x in difflib.SequenceMatcher(None, h, b, autojunk=False).get_matching_blocks())
+    return round(score, 3), round(got / max(1, len(h)), 3)
 
 
 model = WhisperModel("deepdml/faster-whisper-large-v3-turbo-ct2", device="cpu", compute_type="int8", cpu_threads=4)
@@ -45,14 +55,15 @@ for m in manifest:
         continue
     key = (m["lang"], m["id"])
     if key in old and old[key].get("mtime") == mp3.stat().st_mtime and "--all" not in sys.argv:
+        old[key]["score"], old[key]["head"] = judge(m, old[key]["heard"])
         rows.append(old[key]); continue
     segs, _ = model.transcribe(str(mp3), language=m["lang"], beam_size=5)
     heard = " ".join(s.text.strip() for s in segs)
-    score = difflib.SequenceMatcher(None, norm(m["text"]), norm(heard)).ratio()
-    rows.append({"lang": m["lang"], "id": m["id"], "score": round(score, 3), "heard": heard, "mtime": mp3.stat().st_mtime})
+    score, head = judge(m, heard)
+    rows.append({"lang": m["lang"], "id": m["id"], "score": score, "head": head, "heard": heard, "mtime": mp3.stat().st_mtime})
     results[key] = rows[-1]
     save()
-    print(f"{score:.2f} {m['lang']}/{m['id']}: {heard[:90]}", flush=True)
+    print(f"{score:.2f} {head:.2f} {m['lang']}/{m['id']}: {heard[:90]}", flush=True)
 save()
-bad = [r for r in rows if r["score"] < 0.6]
-print(f"{len(rows)} clips checked, {len(bad)} below 0.6:", " ".join(f"{r['lang']}:{r['id']}" for r in bad))
+bad = [r for r in rows if r["score"] < 0.6 or r["head"] < 0.65]
+print(f"{len(rows)} clips checked, {len(bad)} below 0.6 overall or 0.65 on the opening:", " ".join(f"{r['lang']}:{r['id']}" for r in bad))

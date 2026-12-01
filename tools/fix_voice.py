@@ -11,6 +11,7 @@ Then run tools/check_voice.py again: `node tools/build-sw.mjs` lists only clips 
 """
 import json, os, pathlib, re, subprocess, sys, wave
 import numpy as np
+from voice_text import sentences, speakable
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 API = os.environ.get("VS_API", "http://127.0.0.1:3900/generate")
@@ -31,17 +32,6 @@ def sh(a):
     return subprocess.run(a, capture_output=True, text=True)
 
 
-OR = {"hi": " या ", "mr": " किंवा ", "en": " or "}
-
-
-def speakable(text, lang):
-    """What the card shows is not always what should be read out: drop rule numbers, read brackets and slashes as words."""
-    text = re.sub(r"\s*\((?:नियम|rule)\s+\d+(?:\(\w+\))*\)", "", text)    # "(नियम 5(1)(e))", "(rule 5(1)(e))"
-    text = re.sub(r"\s*\(([^()]+)\)", r", \1,", text)                    # "डिब्बा (टेट्रा पैक)." -> "डिब्बा, टेट्रा पैक."
-    text = re.sub(r"\s+/\s+", OR[lang], text)                             # "सैशे / पाउच" -> "सैशे या पाउच"
-    return re.sub(r",\s*([.।,;])", r"\1", text)
-
-
 TRIM = ("silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.05,"
         "areverse,silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.08,areverse")
 
@@ -55,7 +45,7 @@ def load(path):
 
 for lang, cid in todo:
     m = manifest[(lang, cid)]
-    parts = [p.strip() for p in re.split(r"(?<=[.।?!])\s+", speakable(m["text"], lang)) if p.strip()]
+    parts = sentences(speakable(m["text"], lang))
     pieces = []
     for k, text in enumerate(parts):
         wav = ROOT / "raw/voice" / lang / f"{cid}_s{k}.wav"
