@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Sahi Dabba: project brief</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;600;700&display=block">
+<style>
+  /* Three-page brief for hackathon judges. Render: python3 tools/render_brief.py -> docs/sahi-dabba-brief.pdf */
+  @page { size: A4; margin: 0; }
+  :root { --bg: #f5f1ea; --card: #fffdf9; --ink: #1b2233; --ink-2: #444c62; --ink-3: #737a8f; --navy: #14213d; --saffron: #f08c00; --mark: #ffe2b3;
+    --wet: #2b8a3e; --dry: #1864ab; --san: #c92a2a; --spec: #343a40; --line: rgb(20 33 61 / .12); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { font: 400 9.4pt/1.42 'Mukta', sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; padding: 14mm 15mm 12mm; background: var(--bg); position: relative; overflow: hidden; page-break-after: always; display: flex; flex-direction: column; gap: 4.2mm; }
+  .page:last-child { page-break-after: auto; }
+  header { display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 2.2mm; font: 800 15pt/1 'Baloo 2'; color: var(--navy); }
+  .brand svg { width: 8mm; height: 8mm; }
+  .brand span { font: 600 10.5pt/1 'Mukta'; color: var(--ink-3); padding-top: 1mm; }
+  .doc { font: 600 8.5pt/1 'Mukta'; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+  footer { margin-top: auto; display: flex; justify-content: space-between; font-size: 8pt; color: var(--ink-3); border-top: 1px solid var(--line); padding-top: 2.5mm; }
+  h1 { margin: 0; font: 800 29pt/1.02 'Baloo 2'; letter-spacing: -.02em; color: var(--navy); }
+  h1 em, h2 em { font-style: normal; background: linear-gradient(transparent 60%, var(--mark) 60%); }
+  h2 { margin: 0 0 1.6mm; font: 800 15pt/1.1 'Baloo 2'; color: var(--navy); letter-spacing: -.01em; }
+  h3 { margin: 0 0 1mm; font: 700 11pt/1.2 'Baloo 2'; color: var(--navy); }
+  .kicker { font: 700 8.5pt/1 'Mukta'; letter-spacing: .12em; text-transform: uppercase; color: var(--saffron); margin-bottom: 2.5mm; }
+  .lede { margin: 2.5mm 0 0; font-size: 11pt; line-height: 1.45; color: var(--ink-2); max-width: 165mm; }
+  p { margin: 0 0 1.8mm; }
+  ul, ol { margin: 0; padding-left: 4.5mm; }
+  li { margin: 0 0 1.2mm; }
+  li::marker { color: var(--saffron); }
+  b { font-weight: 700; color: var(--ink); }
+  .links { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm; }
+  .links a { display: block; background: var(--card); border-radius: 3mm; padding: 2.6mm 3mm 2.2mm; box-shadow: inset 0 0 0 1px var(--line); text-decoration: none; color: var(--ink); }
+  .links small { display: block; font: 700 7.5pt/1 'Mukta'; letter-spacing: .08em; text-transform: uppercase; color: var(--saffron); margin-bottom: 1.2mm; }
+  .links span { font: 600 9pt/1.25 'Mukta'; color: var(--navy); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; align-items: start; }
+  .card { background: var(--card); border-radius: 4mm; padding: 4.5mm 5mm 3.5mm; box-shadow: inset 0 0 0 1px var(--line); }
+  .bins { display: flex; gap: 1.5mm; flex-wrap: wrap; margin: 1.5mm 0 2.5mm; }
+  .bins b { color: #fff; font: 700 8.5pt/1 'Mukta'; padding: 1.6mm 2.4mm 1.2mm; border-radius: 2mm; }
+  .phones { display: grid; grid-template-columns: repeat(3, 38mm); justify-content: space-evenly; margin-top: auto; }
+  .phones.four { grid-template-columns: repeat(4, 1fr); gap: 4mm; padding: 0; margin-top: 0; }
+  .phone { background: #10131c; border-radius: 6.5mm; padding: 1.4mm; box-shadow: 0 6mm 10mm -6mm rgb(20 33 61 / .45); }
+  .phone img { display: block; width: 100%; border-radius: 5.3mm; }
+  .label { font: 700 8.5pt/1.2 'Mukta'; color: var(--navy); margin: 0 0 1.6mm 1mm; }
+  .label span { font-weight: 500; color: var(--ink-3); }
+  .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2.5mm; align-items: stretch; }
+  .flow div { background: var(--card); border-radius: 3mm; padding: 2.6mm 2.6mm 2mm; box-shadow: inset 0 0 0 1px var(--line); font-size: 8.5pt; line-height: 1.3; color: var(--ink-2); position: relative; }
+  .flow div b { display: block; font: 700 9.5pt/1.15 'Baloo 2'; color: var(--navy); margin-bottom: .8mm; }
+  .flow div:not(:last-child)::after { content: ''; position: absolute; right: -2.3mm; top: 50%; width: 2.1mm; height: 2.1mm; transform: translateY(-50%) rotate(45deg); border-top: 1.5px solid var(--saffron); border-right: 1.5px solid var(--saffron); }
+  .flow div.on { box-shadow: inset 0 0 0 1.5px var(--saffron); }
+  .nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm; }
+  .nums div { background: var(--card); border-radius: 3mm; padding: 3mm 3mm 2.4mm; box-shadow: inset 0 0 0 1px var(--line); }
+  .nums b { display: block; font: 800 20pt/1 'Baloo 2'; color: var(--navy); }
+  .nums span { display: block; margin-top: 1mm; font: 500 8.5pt/1.3 'Mukta'; color: var(--ink-2); }
+  .small { font-size: 8.5pt; color: var(--ink-3); }
+  code { font: 500 8.5pt/1.4 ui-monospace, 'DejaVu Sans Mono', monospace; background: rgb(20 33 61 / .06); padding: .2mm 1mm; border-radius: 1mm; }
+  pre { margin: 1.5mm 0 2mm; background: var(--navy); color: #e8ecf5; border-radius: 3mm; padding: 3mm 4mm; font: 500 8.5pt/1.5 ui-monospace, 'DejaVu Sans Mono', monospace; }
+  pre i { font-style: normal; color: #9aa6c2; }
+  .steps li { margin-bottom: 1.5mm; }
+</style></head>
+<body>
+
+<!-- ============================================================ page 1 -->
+<section class="page">
+  <header>
+    <div class="brand" id="brand1"></div>
+    <div class="doc">Project brief · SLAY HACKS 2026</div>
+  </header>
+
+  <div>
+    <div class="kicker">Computer vision for India's four-bin rule</div>
+    <h1>Point your phone at any waste.<br><em>Get the right bin.</em></h1>
+    <p class="lede">Sahi Dabba (सही डब्बा, "the right bin") is a free web app that tells you which of India's four household waste bins an item goes in and how to prepare it, and reads the answer out in Hindi, Marathi or English. The AI runs on the phone: no photo is uploaded, and after the first visit it works offline.</p>
+  </div>
+
+  <div class="links">
+    <a href="https://sahi-dabba.vercel.app"><small>Live app</small><span>sahi-dabba.vercel.app</span></a>
+    <a href="https://youtu.be/LAf0LBn-7XY"><small>Demo video, 2 min</small><span>youtu.be/LAf0LBn-7XY</span></a>
+    <a href="https://github.com/kruxarth/sahi-dabba"><small>Source code</small><span>github.com/kruxarth/<wbr><span style="white-space:nowrap">sahi-dabba</span></span></a>
+    <a href="https://sahi-dabba.vercel.app/about/"><small>About and credits</small><span>sahi-dabba.vercel.app/<wbr>about</span></a>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h2>The problem</h2>
+      <p>India's <b>Solid Waste Management Rules, 2026</b> (Gazette S.O. 388(E), in force from 1 April 2026) require every household to keep <b>four</b> streams apart:</p>
+      <div class="bins"><b style="background:var(--wet)">Wet · green</b><b style="background:var(--dry)">Dry · blue</b><b style="background:var(--san)">Sanitary · red</b><b style="background:var(--spec)">Special care · black</b></div>
+      <p>Most people learnt two bins. Sorting fails on the edge cases: a milk pouch, a used tea bag, a blister pack, a dead battery. Mistakes are costly. A battery in dry waste can start a fire at a sorting shed, and one diaper spoils a bale of clean recyclables.</p>
+      <h3>Who it is for</h3>
+      <p>Households learning the new rule; housing societies and green volunteers who check bins; and, through cleaner dry waste, the waste pickers who sort it.</p>
+    </div>
+    <div>
+      <h2>The solution</h2>
+      <ul>
+        <li><b>Point and know.</b> Point the camera at an item and tap: the stream, the bin colour and one line on what to do ("Cut it fully open, rinse and dry it").</li>
+        <li><b>Honest when unsure.</b> <i>Sure</i>, <i>Probably</i> (the bin plus look-alikes to pick from), <i>Not sure</i> (a short list) or <i>Not waste</i> (a person, a room, the dog). "Not this?" is one tap away.</li>
+        <li><b>Three languages, read aloud.</b> 159 answers pre-recorded in Hindi, Marathi and English, so it speaks even on phones without those voices.</li>
+        <li><b>Type it instead.</b> Offline search in the words people use: "doodh ki thaili", "tubelight", "chai patti".</li>
+        <li><b>Check a bin.</b> Scan what is in a bin and see what does not belong, and where it should go.</li>
+        <li><b>Private and offline.</b> No server, no account, no tracking.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="phones">
+    <div><p class="label">Sure <span>· banana peel, camera</span></p><div class="phone"><img src="e2e/shots/03-camera-result.png" alt=""></div></div>
+    <div><p class="label">Probably <span>· milk carton</span></p><div class="phone"><img src="e2e/shots/04-sample-tetra_pak.png" alt=""></div></div>
+    <div><p class="label">In Hindi <span>· with voice</span></p><div class="phone"><img src="e2e/shots/07-hindi-result.png" alt=""></div></div>
+  </div>
+
+  <footer><span>Sahi Dabba · project brief</span><span>1 / 3</span></footer>
+</section>
+
+<!-- ============================================================ page 2 -->
+<section class="page">
+  <header>
+    <div class="brand" id="brand2"></div>
+    <div class="doc">AI implementation</div>
+  </header>
+
+  <div>
+    <div class="kicker">How it decides</div>
+    <h1 style="font-size:21pt">The model is only half of it.<br><em>The other half is knowing when not to answer.</em></h1>
+  </div>
+
+  <div class="flow">
+    <div><b>Camera frame</b>Centre square, 448 px, from the live camera, a photo or a sample.</div>
+    <div class="on"><b>CLIP ViT-B/32</b>OpenAI's image encoder, 4-bit ONNX, running in the browser (WebAssembly).</div>
+    <div><b>512-d embedding</b>Compared by cosine similarity with 53 item and 5 not-waste prototypes.</div>
+    <div><b>Softmax</b>Item probabilities; a bin's probability is the sum over its items.</div>
+    <div class="on"><b>Confidence gate</b>Sure, Probably, Not sure or Not waste, with tuned thresholds.</div>
+  </div>
+
+  <div class="cols">
+    <div>
+      <h3>Item prototypes</h3>
+      <p>Zero-shot CLIP gets the stream right 86% of the time but confuses items. Each item's prototype is three quarters the text embedding of plain descriptions of how it looks ("a soft pillow-shaped plastic packet of milk") and one quarter the mean embedding of its photos (509 Wikimedia Commons photos, each reviewed by eye).</p>
+      <h3>The confidence gate</h3>
+      <p>Thresholds were set on leave-one-out results so that <i>Sure</i> answers name the right bin at least 95% of the time, and so that the not-waste check turns away at most 1% of real items. Close calls (milk carton vs milk pouch, LED vs CFL) become <i>Probably</i> answers with the look-alikes to pick from.</p>
+      <h3>Tried and dropped</h3>
+      <p>A Tip-Adapter style cache of photo embeddings scored worse than the blended prototypes (66.6% vs 73.4% macro top-1), so it was left out.</p>
+    </div>
+    <div>
+      <h3>Stack</h3>
+      <p>transformers.js and ONNX Runtime Web (threaded WebAssembly; the site is cross-origin isolated so threads work). Plain JavaScript with no framework or build step, a service worker for offline use, static hosting on Vercel. Answer clips from a designed VoiceStudio voice. Playwright end-to-end tests with a fake camera.</p>
+      <h3>Responsible use of AI</h3>
+      <ul>
+        <li><b>Private by design:</b> inference happens on the phone; photos never leave it. No account, no analytics.</li>
+        <li><b>Honest uncertainty:</b> four kinds of answer, never "100%", and a correction always one tap away.</li>
+        <li><b>Refuses what is not waste:</b> people, rooms and pets are turned away, not classified.</li>
+        <li><b>Synthetic voice:</b> designed, not cloned from a real person.</li>
+        <li><b>Licensed material:</b> CLIP (MIT); every photo under its own free licence, credited on the About page.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div>
+    <h2>Measured accuracy</h2>
+    <div class="nums">
+      <div><b>89%</b><span>right bin (text descriptions alone: 86%)</span></div>
+      <div><b>95%</b><span>right bin when it answers on its own, which it does for 84% of photos</span></div>
+      <div><b>74 / 93%</b><span>exact item, first guess / in the top three</span></div>
+      <div><b>51 / 51</b><span>not-waste photos (people, rooms, streets, pets) turned away</span></div>
+    </div>
+    <p class="small" style="margin-top:2mm">Leave-one-out on 509 reviewed photos of 53 items: no photo helps build the prototype it is tested against. The About page reads these numbers from the shipped model file.</p>
+  </div>
+
+  <div class="card">
+    <h3>Limitations and external dependencies</h3>
+    <ul>
+      <li>Accuracy was measured on mostly clean Commons photos, not phone photos from Indian kitchens, and some descriptions were tuned on the same set: real use in poor light and clutter will be worse. Not yet tested with households or a municipality.</li>
+      <li>It knows 53 common items. Anything else gets <i>Not sure</i> with a short list and search.</li>
+      <li>The first visit downloads about 75 MB: the model weights from the Hugging Face CDN and the runtime from the site. A modern browser with WebAssembly is needed.</li>
+      <li>Bins follow the national rules; some cities use different colours or collection days.</li>
+    </ul>
+  </div>
+
+  <footer><span>Sahi Dabba · project brief</span><span>2 / 3</span></footer>
+</section>
+
+<!-- ============================================================ page 3 -->
+<section class="page">
+  <header>
+    <div class="brand" id="brand3"></div>
+    <div class="doc">Try it · source · team</div>
+  </header>
+
+  <div class="cols" style="grid-template-columns: 1.1fr .9fr">
+    <div>
+      <div class="kicker">No login needed</div>
+      <h2>How to try it</h2>
+      <ol class="steps">
+        <li>Open <b>sahi-dabba.vercel.app</b> on a phone (a laptop works too) and tap <b>Download and start</b> for the one-time model download.</li>
+        <li>Tap <b>Start camera</b>, allow the camera, hold one item in the frame and tap the shutter. No item at hand? Tap <b>Samples</b> or <b>Photo</b>.</li>
+        <li>Switch language at the top (<b lang="hi">हिंदी</b> · <b lang="mr">मराठी</b> · <b>EN</b>) and tap <b>Listen</b> on an answer.</li>
+        <li>Type in the search box: "doodh ki thaili", "tubelight", "chai patti".</li>
+        <li>Open <b>My bins</b>, then <b>Check a bin</b>: pick a bin and scan what is in it.</li>
+        <li>After the first visit, turn on airplane mode: scanning still works.</li>
+      </ol>
+    </div>
+    <div>
+      <div class="kicker">MIT licence</div>
+      <h2>Source code</h2>
+      <p><b>github.com/kruxarth/sahi-dabba</b>. The README covers how it works, the evaluation, and every tool used to build the model, the voice clips and the demo video.</p>
+      <pre><i># run it locally</i>
+tools/vendor.sh
+python3 tools/serve.py 4174
+<i># end-to-end test (fake camera)</i>
+python3 tools/e2e/test_e2e.py
+<i># rebuild prototypes + evaluation</i>
+cd tools/ml && npm install
+node build_index.mjs q4 --write</pre>
+    </div>
+  </div>
+
+  <div>
+    <h2>More of the app</h2>
+    <div class="phones four">
+      <div><p class="label">Search <span>· Hinglish</span></p><div class="phone"><img src="e2e/shots/05-search.png" alt=""></div></div>
+      <div><p class="label">Marathi</p><div class="phone"><img src="e2e/shots/08-marathi.png" alt=""></div></div>
+      <div><p class="label">All items <span>· by bin</span></p><div class="phone"><img src="e2e/shots/09-guide.png" alt=""></div></div>
+      <div><p class="label">Check a bin</p><div class="phone"><img src="e2e/shots/10-audit.png" alt=""></div></div>
+    </div>
+  </div>
+
+  <div class="cols">
+    <div class="card">
+      <h3>Team</h3>
+      <p>Solo entry by <b>kruxarth</b> (Devpost and GitHub), built during SLAY HACKS 2026.</p>
+    </div>
+    <div class="card">
+      <h3>What's next</h3>
+      <p>Field tests with households, housing societies and waste pickers; phone photos from real kitchens to measure honestly; city-specific bin rules; Tamil, Bengali and Kannada.</p>
+    </div>
+  </div>
+
+  <footer><span>Sahi Dabba · project brief</span><span>3 / 3</span></footer>
+</section>
+
+<script>
+  const logo = '<svg viewBox="0 0 40 40"><rect x="3" y="3" width="15.5" height="15.5" rx="4.5" fill="#2b8a3e"/><rect x="21.5" y="3" width="15.5" height="15.5" rx="4.5" fill="#1864ab"/><rect x="3" y="21.5" width="15.5" height="15.5" rx="4.5" fill="#c92a2a"/><rect x="21.5" y="21.5" width="15.5" height="15.5" rx="4.5" fill="#343a40"/><path d="m24.6 29.2 3.3 3.3 6-6.3" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  for (const id of ['brand1', 'brand2', 'brand3']) document.getElementById(id).innerHTML = `${logo}Sahi Dabba <span lang="hi">सही डब्बा</span>`;
+</script>
+</body></html>
