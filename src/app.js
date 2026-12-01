@@ -222,7 +222,10 @@ async function speak(id) {
   speechSynthesis?.cancel?.(); audioEl?.pause();
   try {
     voiceIndex ||= await fetch('assets/voice/index.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
-    if (voiceIndex[lang]?.includes(id)) { audioEl = new Audio(`assets/voice/${lang}/${id}.mp3`); await audioEl.play(); return; }
+    // index.json maps each clip to a hash of its file, so a re-recorded clip gets a new URL past every cache.
+    const clips = voiceIndex[lang];
+    const v = Array.isArray(clips) ? (clips.includes(id) && '1') : clips?.[id];
+    if (v) { audioEl = new Audio(`assets/voice/${lang}/${id}.mp3?v=${v}`); await audioEl.play(); return; }
   } catch { /* no clips: fall back to the phone's voice */ }
   if (!('speechSynthesis' in window)) return;
   const u = new SpeechSynthesisUtterance(spoken(it, lang));

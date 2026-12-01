@@ -11,6 +11,27 @@ const shell = [
   'assets/model/protos.json', 'assets/model/protos.bin', 'assets/icon.svg', 'assets/icon-192.png',
   'vendor/transformers.min.js', 'vendor/ort/ort-wasm-simd-threaded.mjs',
 ];
+// Voice clips: assets/voice/index.json maps each clip to a hash of its file, which the app adds as ?v=, so a
+// re-recorded clip is a new URL past every cache. When raw/voice-check.json exists (tools/check_voice.py),
+// clips that failed the listen-back check or changed since it ran are held back: the app then uses the
+// phone's own voice for them.
+const PASS = 0.85;
+const checkFile = join(root, 'raw/voice-check.json');
+const checked = existsSync(checkFile) ? new Map(JSON.parse(readFileSync(checkFile, 'utf8')).map((r) => [`${r.lang}/${r.id}`, r])) : null;
+const voice = {}, held = [];
+for (const lang of ['en', 'hi', 'mr']) {
+  voice[lang] = {};
+  for (const f of list(`assets/voice/${lang}`, /\.mp3$/).sort()) {
+    const id = f.split('/').pop().slice(0, -4), key = `${lang}/${id}`, r = checked?.get(key);
+    const fresh = r && Math.abs(r.mtime * 1000 - statSync(join(root, f)).mtimeMs) < 10;
+    if (checked && !(fresh && r.score >= PASS)) { held.push(fresh ? `${key}(${r.score})` : key); continue; }
+    voice[lang][id] = createHash('sha1').update(readFileSync(join(root, f))).digest('hex').slice(0, 8);
+  }
+}
+writeFileSync(join(root, 'assets/voice/index.json'), JSON.stringify(voice));
+console.log('voice clips:', Object.entries(voice).map(([l, v]) => `${l} ${Object.keys(v).length}`).join(', '));
+if (held.length) console.log(`held back ${held.length}:`, held.join(' '));
+
 const h = createHash('sha1');
 for (const f of shell) { try { h.update(f + readFileSync(join(root, f === './' ? 'index.html' : f)).length + statSync(join(root, f === './' ? 'index.html' : f)).mtimeMs); } catch { console.warn('missing', f); } }
 const version = `sahi-${h.digest('hex').slice(0, 10)}`;

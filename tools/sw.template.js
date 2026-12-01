@@ -29,9 +29,19 @@ self.addEventListener('fetch', (e) => {
     }).catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match('./'))));
     return;
   }
+  // The list of voice clips changes when clips are re-recorded: network first, cache when offline.
+  if (url.pathname.endsWith('/assets/voice/index.json')) {
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then((r) => {
+      if (r.ok) { const copy = r.clone(); caches.open(RUNTIME).then((c) => c.put(req, copy)); }
+      return r;
+    }).catch(() => caches.match(req, { ignoreSearch: true })));
+    return;
+  }
   // Everything else (including the 28 MB WebAssembly runtime, fetched on first scan): cache first.
+  // Voice clips carry ?v=<hash of the file>, so for them the query is part of the match.
+  const exact = url.pathname.includes('/assets/voice/');
   e.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((hit) => hit || fetch(req).then((r) => {
+    caches.match(req, { ignoreSearch: !exact }).then((hit) => hit || fetch(req).then((r) => {
       if (r.ok) { const copy = r.clone(); caches.open(RUNTIME).then((c) => c.put(req, copy)); }
       return r;
     })),

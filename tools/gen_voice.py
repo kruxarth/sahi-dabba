@@ -36,11 +36,8 @@ def finish(wav, mp3):
 
 
 def write_index():
-    idx = {}
-    for lang in ("en", "hi", "mr"):
-        d = ROOT / "assets/voice" / lang
-        idx[lang] = sorted(p.stem for p in d.glob("*.mp3")) if d.exists() else []
-    (ROOT / "assets/voice/index.json").write_text(json.dumps(idx, separators=(",", ":")))
+    # tools/build-sw.mjs writes assets/voice/index.json (clip hashes, minus clips that failed tools/check_voice.py)
+    print(sh(["node", str(ROOT / "tools/build-sw.mjs")]).stdout.strip(), flush=True)
 
 
 done, t0 = 0, time.time()
