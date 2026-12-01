@@ -11,21 +11,12 @@ Clips below the threshold can be re-rendered sentence by sentence with tools/fix
 """
 import difflib, json, pathlib, re, sys, unicodedata
 from faster_whisper import WhisperModel
-from voice_text import sentences, speakable
+from voice_text import norm, sentences, speakable
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "raw/voice-check.json"
 langs = [a for a in sys.argv[1:] if not a.startswith("-")] or ["hi", "mr", "en"]
 manifest = [m for m in json.loads((ROOT / "raw/voice_manifest.json").read_text()) if m["lang"] in langs]
-
-
-def norm(s):
-    """Compare sounds, not spelling: drop punctuation, nukta and the vowel-length and nasal marks Whisper varies on."""
-    s = unicodedata.normalize("NFD", s.lower())
-    s = re.sub(r"[़ँंः्]", "", s)            # nukta, chandrabindu, anusvara, visarga, virama
-    s = s.translate(str.maketrans("ीूेैोौ", "िुेेोो"))                 # long vowel signs -> short
-    s = re.sub(r"[\s.,;:!?।॥'\"“”‘’()\[\]\-–—…/]", "", s)        # punctuation and spaces (keeps vowel signs)
-    return s
 
 
 def judge(m, heard):
